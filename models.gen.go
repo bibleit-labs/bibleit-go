@@ -1478,6 +1478,51 @@ func (e McpBroadcastErrorError) Valid() bool {
 	}
 }
 
+// Defines values for McpBroadcastSetupDraftRevision.
+const (
+	McpBroadcastSetupDraftRevisionN1 McpBroadcastSetupDraftRevision = 1
+)
+
+// Valid indicates whether the value is a known member of the McpBroadcastSetupDraftRevision enum.
+func (e McpBroadcastSetupDraftRevision) Valid() bool {
+	switch e {
+	case McpBroadcastSetupDraftRevisionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpBroadcastSetupDraftStatus.
+const (
+	McpBroadcastSetupDraftStatusDraft McpBroadcastSetupDraftStatus = "draft"
+)
+
+// Valid indicates whether the value is a known member of the McpBroadcastSetupDraftStatus enum.
+func (e McpBroadcastSetupDraftStatus) Valid() bool {
+	switch e {
+	case McpBroadcastSetupDraftStatusDraft:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpBroadcastSetupRenameResultStatus.
+const (
+	McpBroadcastSetupRenameResultStatusDraft McpBroadcastSetupRenameResultStatus = "draft"
+)
+
+// Valid indicates whether the value is a known member of the McpBroadcastSetupRenameResultStatus enum.
+func (e McpBroadcastSetupRenameResultStatus) Valid() bool {
+	switch e {
+	case McpBroadcastSetupRenameResultStatusDraft:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for McpOAuthMetadataAuthorizationResponseIssParameterSupported.
 const (
 	McpOAuthMetadataAuthorizationResponseIssParameterSupportedTrue McpOAuthMetadataAuthorizationResponseIssParameterSupported = true
@@ -1693,24 +1738,30 @@ func (e McpOAuthProbeErrorError) Valid() bool {
 
 // Defines values for McpOAuthScope.
 const (
-	McpOAuthScopeBroadcastGet      McpOAuthScope = "broadcast.get"
-	McpOAuthScopeIdentityRead      McpOAuthScope = "identity.read"
-	McpOAuthScopeLiveCreate        McpOAuthScope = "live.create"
-	McpOAuthScopeLiveGet           McpOAuthScope = "live.get"
-	McpOAuthScopeLiveList          McpOAuthScope = "live.list"
-	McpOAuthScopeLiveQueueStage    McpOAuthScope = "live.queue.stage"
-	McpOAuthScopeLiveRename        McpOAuthScope = "live.rename"
-	McpOAuthScopeOfflineAccess     McpOAuthScope = "offline_access"
-	McpOAuthScopeTranslationGet    McpOAuthScope = "translation.get"
-	McpOAuthScopeTranslationList   McpOAuthScope = "translation.list"
-	McpOAuthScopeTranslationRead   McpOAuthScope = "translation.read"
-	McpOAuthScopeTranslationSearch McpOAuthScope = "translation.search"
+	McpOAuthScopeBroadcastGet         McpOAuthScope = "broadcast.get"
+	McpOAuthScopeBroadcastSetupCreate McpOAuthScope = "broadcast.setup.create"
+	McpOAuthScopeBroadcastSetupRename McpOAuthScope = "broadcast.setup.rename"
+	McpOAuthScopeIdentityRead         McpOAuthScope = "identity.read"
+	McpOAuthScopeLiveCreate           McpOAuthScope = "live.create"
+	McpOAuthScopeLiveGet              McpOAuthScope = "live.get"
+	McpOAuthScopeLiveList             McpOAuthScope = "live.list"
+	McpOAuthScopeLiveQueueStage       McpOAuthScope = "live.queue.stage"
+	McpOAuthScopeLiveRename           McpOAuthScope = "live.rename"
+	McpOAuthScopeOfflineAccess        McpOAuthScope = "offline_access"
+	McpOAuthScopeTranslationGet       McpOAuthScope = "translation.get"
+	McpOAuthScopeTranslationList      McpOAuthScope = "translation.list"
+	McpOAuthScopeTranslationRead      McpOAuthScope = "translation.read"
+	McpOAuthScopeTranslationSearch    McpOAuthScope = "translation.search"
 )
 
 // Valid indicates whether the value is a known member of the McpOAuthScope enum.
 func (e McpOAuthScope) Valid() bool {
 	switch e {
 	case McpOAuthScopeBroadcastGet:
+		return true
+	case McpOAuthScopeBroadcastSetupCreate:
+		return true
+	case McpOAuthScopeBroadcastSetupRename:
 		return true
 	case McpOAuthScopeIdentityRead:
 		return true
@@ -1741,13 +1792,19 @@ func (e McpOAuthScope) Valid() bool {
 
 // Defines values for McpWorkspaceScopes.
 const (
-	McpWorkspaceScopesBroadcastGet McpWorkspaceScopes = "broadcast.get"
+	McpWorkspaceScopesBroadcastGet         McpWorkspaceScopes = "broadcast.get"
+	McpWorkspaceScopesBroadcastSetupCreate McpWorkspaceScopes = "broadcast.setup.create"
+	McpWorkspaceScopesBroadcastSetupRename McpWorkspaceScopes = "broadcast.setup.rename"
 )
 
 // Valid indicates whether the value is a known member of the McpWorkspaceScopes enum.
 func (e McpWorkspaceScopes) Valid() bool {
 	switch e {
 	case McpWorkspaceScopesBroadcastGet:
+		return true
+	case McpWorkspaceScopesBroadcastSetupCreate:
+		return true
+	case McpWorkspaceScopesBroadcastSetupRename:
 		return true
 	default:
 		return false
@@ -1804,13 +1861,19 @@ func (e McpWorkspaceConsentErrorError) Valid() bool {
 
 // Defines values for McpWorkspacePermissionScopes.
 const (
-	McpWorkspacePermissionScopesBroadcastGet McpWorkspacePermissionScopes = "broadcast.get"
+	McpWorkspacePermissionScopesBroadcastGet         McpWorkspacePermissionScopes = "broadcast.get"
+	McpWorkspacePermissionScopesBroadcastSetupCreate McpWorkspacePermissionScopes = "broadcast.setup.create"
+	McpWorkspacePermissionScopesBroadcastSetupRename McpWorkspacePermissionScopes = "broadcast.setup.rename"
 )
 
 // Valid indicates whether the value is a known member of the McpWorkspacePermissionScopes enum.
 func (e McpWorkspacePermissionScopes) Valid() bool {
 	switch e {
 	case McpWorkspacePermissionScopesBroadcastGet:
+		return true
+	case McpWorkspacePermissionScopesBroadcastSetupCreate:
+		return true
+	case McpWorkspacePermissionScopesBroadcastSetupRename:
 		return true
 	default:
 		return false
@@ -1906,26 +1969,32 @@ func (e OAuthErrorError) Valid() bool {
 
 // Defines values for OAuthGrantedScope.
 const (
-	OAuthGrantedScopeBroadcastGet      OAuthGrantedScope = "broadcast.get"
-	OAuthGrantedScopeIdentityRead      OAuthGrantedScope = "identity.read"
-	OAuthGrantedScopeLiveCreate        OAuthGrantedScope = "live.create"
-	OAuthGrantedScopeLiveDelete        OAuthGrantedScope = "live.delete"
-	OAuthGrantedScopeLiveGet           OAuthGrantedScope = "live.get"
-	OAuthGrantedScopeLiveList          OAuthGrantedScope = "live.list"
-	OAuthGrantedScopeLiveQueueStage    OAuthGrantedScope = "live.queue.stage"
-	OAuthGrantedScopeLiveRename        OAuthGrantedScope = "live.rename"
-	OAuthGrantedScopeLiveUpdate        OAuthGrantedScope = "live.update"
-	OAuthGrantedScopeOfflineAccess     OAuthGrantedScope = "offline_access"
-	OAuthGrantedScopeTranslationGet    OAuthGrantedScope = "translation.get"
-	OAuthGrantedScopeTranslationList   OAuthGrantedScope = "translation.list"
-	OAuthGrantedScopeTranslationRead   OAuthGrantedScope = "translation.read"
-	OAuthGrantedScopeTranslationSearch OAuthGrantedScope = "translation.search"
+	OAuthGrantedScopeBroadcastGet         OAuthGrantedScope = "broadcast.get"
+	OAuthGrantedScopeBroadcastSetupCreate OAuthGrantedScope = "broadcast.setup.create"
+	OAuthGrantedScopeBroadcastSetupRename OAuthGrantedScope = "broadcast.setup.rename"
+	OAuthGrantedScopeIdentityRead         OAuthGrantedScope = "identity.read"
+	OAuthGrantedScopeLiveCreate           OAuthGrantedScope = "live.create"
+	OAuthGrantedScopeLiveDelete           OAuthGrantedScope = "live.delete"
+	OAuthGrantedScopeLiveGet              OAuthGrantedScope = "live.get"
+	OAuthGrantedScopeLiveList             OAuthGrantedScope = "live.list"
+	OAuthGrantedScopeLiveQueueStage       OAuthGrantedScope = "live.queue.stage"
+	OAuthGrantedScopeLiveRename           OAuthGrantedScope = "live.rename"
+	OAuthGrantedScopeLiveUpdate           OAuthGrantedScope = "live.update"
+	OAuthGrantedScopeOfflineAccess        OAuthGrantedScope = "offline_access"
+	OAuthGrantedScopeTranslationGet       OAuthGrantedScope = "translation.get"
+	OAuthGrantedScopeTranslationList      OAuthGrantedScope = "translation.list"
+	OAuthGrantedScopeTranslationRead      OAuthGrantedScope = "translation.read"
+	OAuthGrantedScopeTranslationSearch    OAuthGrantedScope = "translation.search"
 )
 
 // Valid indicates whether the value is a known member of the OAuthGrantedScope enum.
 func (e OAuthGrantedScope) Valid() bool {
 	switch e {
 	case OAuthGrantedScopeBroadcastGet:
+		return true
+	case OAuthGrantedScopeBroadcastSetupCreate:
+		return true
+	case OAuthGrantedScopeBroadcastSetupRename:
 		return true
 	case OAuthGrantedScopeIdentityRead:
 		return true
@@ -2996,6 +3065,24 @@ func (e DecideMcpOAuthFormdataBodyDecision) Valid() bool {
 	}
 }
 
+// Defines values for CreateMcpBroadcastSetup409JSONResponseBodyError.
+const (
+	CreateMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyConflict   CreateMcpBroadcastSetup409JSONResponseBodyError = "idempotency_conflict"
+	CreateMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyInProgress CreateMcpBroadcastSetup409JSONResponseBodyError = "idempotency_in_progress"
+)
+
+// Valid indicates whether the value is a known member of the CreateMcpBroadcastSetup409JSONResponseBodyError enum.
+func (e CreateMcpBroadcastSetup409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyConflict:
+		return true
+	case CreateMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyInProgress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListMcpBroadcastSetupsJSONBodyAfter1.
 const (
 	ListMcpBroadcastSetupsJSONBodyAfter1Empty ListMcpBroadcastSetupsJSONBodyAfter1 = ""
@@ -3005,6 +3092,39 @@ const (
 func (e ListMcpBroadcastSetupsJSONBodyAfter1) Valid() bool {
 	switch e {
 	case ListMcpBroadcastSetupsJSONBodyAfter1Empty:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RenameMcpBroadcastSetup409JSONResponseBodyError.
+const (
+	RenameMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyConflict   RenameMcpBroadcastSetup409JSONResponseBodyError = "idempotency_conflict"
+	RenameMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyInProgress RenameMcpBroadcastSetup409JSONResponseBodyError = "idempotency_in_progress"
+)
+
+// Valid indicates whether the value is a known member of the RenameMcpBroadcastSetup409JSONResponseBodyError enum.
+func (e RenameMcpBroadcastSetup409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case RenameMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyConflict:
+		return true
+	case RenameMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyInProgress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RenameMcpBroadcastSetup412JSONResponseBodyError.
+const (
+	StaleRevision RenameMcpBroadcastSetup412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the RenameMcpBroadcastSetup412JSONResponseBodyError enum.
+func (e RenameMcpBroadcastSetup412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case StaleRevision:
 		return true
 	default:
 		return false
@@ -4386,6 +4506,39 @@ type McpBroadcastError struct {
 // McpBroadcastErrorError defines model for McpBroadcastError.Error.
 type McpBroadcastErrorError string
 
+// McpBroadcastSetupDraft defines model for McpBroadcastSetupDraft.
+type McpBroadcastSetupDraft struct {
+	ID string `json:"id"`
+
+	// Name Nonblank UTF-8 name of at most 160 bytes, free of control characters.
+	Name           string                         `json:"name"`
+	OrganizationID string                         `json:"organization_id"`
+	Replayed       bool                           `json:"replayed"`
+	Revision       McpBroadcastSetupDraftRevision `json:"revision"`
+	Status         McpBroadcastSetupDraftStatus   `json:"status"`
+}
+
+// McpBroadcastSetupDraftRevision defines model for McpBroadcastSetupDraft.Revision.
+type McpBroadcastSetupDraftRevision int64
+
+// McpBroadcastSetupDraftStatus defines model for McpBroadcastSetupDraft.Status.
+type McpBroadcastSetupDraftStatus string
+
+// McpBroadcastSetupRenameResult defines model for McpBroadcastSetupRenameResult.
+type McpBroadcastSetupRenameResult struct {
+	ID string `json:"id"`
+
+	// Name Nonblank UTF-8 name of at most 160 bytes, free of control characters.
+	Name           string                              `json:"name"`
+	OrganizationID string                              `json:"organization_id"`
+	Replayed       bool                                `json:"replayed"`
+	Revision       int64                               `json:"revision"`
+	Status         McpBroadcastSetupRenameResultStatus `json:"status"`
+}
+
+// McpBroadcastSetupRenameResultStatus defines model for McpBroadcastSetupRenameResult.Status.
+type McpBroadcastSetupRenameResultStatus string
+
 // McpBroadcastSetupSummary defines model for McpBroadcastSetupSummary.
 type McpBroadcastSetupSummary struct {
 	DocumentBytes  int64  `json:"document_bytes"`
@@ -5577,6 +5730,23 @@ type GetMcpBroadcastChannelJSONBody struct {
 	OrganizationID string `json:"organization_id"`
 }
 
+// CreateMcpBroadcastSetupJSONBody defines parameters for CreateMcpBroadcastSetup.
+type CreateMcpBroadcastSetupJSONBody struct {
+	IdempotencyKey string `json:"idempotency_key"`
+
+	// Name Nonblank UTF-8 name of at most 160 bytes, free of control characters.
+	Name           string `json:"name"`
+	OrganizationID string `json:"organization_id"`
+}
+
+// CreateMcpBroadcastSetup409JSONResponseBodyError defines parameters for CreateMcpBroadcastSetup.
+type CreateMcpBroadcastSetup409JSONResponseBodyError string
+
+// CreateMcpBroadcastSetup409JSONResponseBody defines parameters for CreateMcpBroadcastSetup.
+type CreateMcpBroadcastSetup409JSONResponseBody struct {
+	Error CreateMcpBroadcastSetup409JSONResponseBodyError `json:"error"`
+}
+
 // GetMcpBroadcastEventJSONBody defines parameters for GetMcpBroadcastEvent.
 type GetMcpBroadcastEventJSONBody struct {
 	EventID        string `json:"event_id"`
@@ -5640,6 +5810,33 @@ type GetMcpBroadcastPublisherJSONBody struct {
 // ListMcpBroadcastPublishersJSONBody defines parameters for ListMcpBroadcastPublishers.
 type ListMcpBroadcastPublishersJSONBody struct {
 	OrganizationID string `json:"organization_id"`
+}
+
+// RenameMcpBroadcastSetupJSONBody defines parameters for RenameMcpBroadcastSetup.
+type RenameMcpBroadcastSetupJSONBody struct {
+	ExpectedRevision int64  `json:"expected_revision"`
+	IdempotencyKey   string `json:"idempotency_key"`
+
+	// Name Nonblank UTF-8 name of at most 160 bytes, free of control characters.
+	Name           string `json:"name"`
+	OrganizationID string `json:"organization_id"`
+	SetupID        string `json:"setup_id"`
+}
+
+// RenameMcpBroadcastSetup409JSONResponseBodyError defines parameters for RenameMcpBroadcastSetup.
+type RenameMcpBroadcastSetup409JSONResponseBodyError string
+
+// RenameMcpBroadcastSetup409JSONResponseBody defines parameters for RenameMcpBroadcastSetup.
+type RenameMcpBroadcastSetup409JSONResponseBody struct {
+	Error RenameMcpBroadcastSetup409JSONResponseBodyError `json:"error"`
+}
+
+// RenameMcpBroadcastSetup412JSONResponseBodyError defines parameters for RenameMcpBroadcastSetup.
+type RenameMcpBroadcastSetup412JSONResponseBodyError string
+
+// RenameMcpBroadcastSetup412JSONResponseBody defines parameters for RenameMcpBroadcastSetup.
+type RenameMcpBroadcastSetup412JSONResponseBody struct {
+	Error RenameMcpBroadcastSetup412JSONResponseBodyError `json:"error"`
 }
 
 // ExchangeMcpOAuthTokenFormdataBody defines parameters for ExchangeMcpOAuthToken.
@@ -6050,6 +6247,9 @@ type DecideMcpOAuthFormdataRequestBody DecideMcpOAuthFormdataBody
 // GetMcpBroadcastChannelJSONRequestBody defines body for GetMcpBroadcastChannel for application/json ContentType.
 type GetMcpBroadcastChannelJSONRequestBody GetMcpBroadcastChannelJSONBody
 
+// CreateMcpBroadcastSetupJSONRequestBody defines body for CreateMcpBroadcastSetup for application/json ContentType.
+type CreateMcpBroadcastSetupJSONRequestBody CreateMcpBroadcastSetupJSONBody
+
 // GetMcpBroadcastEventJSONRequestBody defines body for GetMcpBroadcastEvent for application/json ContentType.
 type GetMcpBroadcastEventJSONRequestBody GetMcpBroadcastEventJSONBody
 
@@ -6079,6 +6279,9 @@ type GetMcpBroadcastPublisherJSONRequestBody GetMcpBroadcastPublisherJSONBody
 
 // ListMcpBroadcastPublishersJSONRequestBody defines body for ListMcpBroadcastPublishers for application/json ContentType.
 type ListMcpBroadcastPublishersJSONRequestBody ListMcpBroadcastPublishersJSONBody
+
+// RenameMcpBroadcastSetupJSONRequestBody defines body for RenameMcpBroadcastSetup for application/json ContentType.
+type RenameMcpBroadcastSetupJSONRequestBody RenameMcpBroadcastSetupJSONBody
 
 // ExchangeMcpOAuthTokenFormdataRequestBody defines body for ExchangeMcpOAuthToken for application/x-www-form-urlencoded ContentType.
 type ExchangeMcpOAuthTokenFormdataRequestBody ExchangeMcpOAuthTokenFormdataBody
