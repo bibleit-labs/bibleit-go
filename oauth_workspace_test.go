@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -88,6 +89,29 @@ func TestWorkspaceResponseScopeValidationStaysSeparateFromRequests(t *testing.T)
 	for name, operation := range operations {
 		if strings.HasPrefix(operation.Path, "/oauth/mcp/") {
 			t.Fatal("ordinary REST client exposed MCP issuer bridge", name)
+		}
+	}
+}
+
+func TestStudioDraftWorkspaceScopes(t *testing.T) {
+	wireProfile := `{"workspace_permissions":[{"organization_id":"00000000-0000-4000-8000-000000000003","name":"Synthetic","scopes":["broadcast.get","broadcast.setup.create","broadcast.setup.rename"]}]}`
+	var probe McpOAuthProbe
+	decoder := json.NewDecoder(strings.NewReader(wireProfile))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&probe); err != nil {
+		t.Fatal(err)
+	}
+	if len(probe.WorkspacePermissions) != 1 {
+		t.Fatal("expected one workspace binding")
+	}
+	want := []McpWorkspacePermissionScopes{McpWorkspacePermissionScopesBroadcastGet, McpWorkspacePermissionScopesBroadcastSetupCreate, McpWorkspacePermissionScopesBroadcastSetupRename}
+	if !slices.Equal(probe.WorkspacePermissions[0].Scopes, want) {
+		t.Fatalf("workspace scopes = %v", probe.WorkspacePermissions[0].Scopes)
+	}
+	for _, wire := range []string{"broadcast.setup.create", "broadcast.setup.rename"} {
+		if !McpOAuthScope(wire).Valid() || !OAuthGrantedScope(wire).Valid() ||
+			!McpWorkspacePermissionScopes(wire).Valid() || !McpWorkspaceScopes(wire).Valid() || OAuthScope(wire).Valid() {
+			t.Fatalf("unexpected scope vocabulary for %q", wire)
 		}
 	}
 }

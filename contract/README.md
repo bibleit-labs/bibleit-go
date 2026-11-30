@@ -195,3 +195,7 @@ client and OAuth client do not send MCP-audience credentials to Broadcast REST
 routes or expose the dedicated issuer bridge. The separate MCP adapter owns that
 protocol. Regenerating models or installing this SDK does not activate Broadcast,
 create consent or add a workspace binding.
+
+Workspace scope lists require `broadcast.get` and may include
+`broadcast.setup.create`, `broadcast.setup.rename` or both. These response
+values describe consent for one workspace.
