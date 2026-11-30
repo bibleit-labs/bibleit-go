@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.2 — 2026-11-30
+
+- Recognize Studio draft creation and rename in workspace OAuth responses. Ordinary OAuth request scopes remain unchanged.
+
 ## v0.5.1 — 2026-11-20
 
 - Recognize explicitly consented `broadcast.get` in MCP metadata and owner grant
