@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.7.0 — 2026-12-08
+
+- Add signed Studio default-scene prepare, status and commit methods with explicit replay. Recognize workspace edit consent in response models.
+
+## v0.6.0
 
 - Add a dedicated Studio draft transfer client. After a lost commit response, check the signed intent status before explicitly replaying the same transfer.
 
