@@ -140,11 +140,16 @@ func (c *StudioTransferClient) CommitStudioTransfer(ctx context.Context, t Studi
 	if !t.valid() {
 		return r, errTransferInput
 	}
-	err := c.transferCall(ctx, "commit_setup_transfer", t, &r, "result_state", "terminal", "applied", "replayed")
+	return c.commitStudio(ctx, "commit_setup_transfer", t)
+}
+
+func (c *StudioTransferClient) commitStudio(ctx context.Context, op string, input any) (StudioTransferReceipt, error) {
+	var r StudioTransferReceipt
+	err := c.transferCall(ctx, op, input, &r, "result_state", "terminal", "applied", "replayed")
 	if err != nil {
 		return StudioTransferReceipt{}, err
 	}
-	valid := r.Terminal && ((r.ResultState == "applied" && r.Applied && studioID.MatchString(r.ID) && r.Revision == 1) ||
+	valid := r.Terminal && ((r.ResultState == "applied" && r.Applied && studioID.MatchString(r.ID) && (op == "commit_setup_transfer" && r.Revision == 1 || op == "commit_default_scene" && r.Revision >= 2 && int64(r.Revision) < 1<<53)) ||
 		(!r.Applied && r.ID == "" && r.Revision == 0 && (r.ResultState == "rejected" || (r.Replayed && r.ResultState == "rejected_receipt_expired"))) ||
 		(r.ResultState == "applied_receipt_expired" && r.Replayed && r.Applied && r.ID == "" && r.Revision == 0))
 	if !valid {
@@ -180,7 +185,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	uncertain := func(err error) error {
-		if op == "commit_setup_transfer" {
+		if op == "commit_setup_transfer" || op == "commit_default_scene" {
 			return errors.Join(ErrStudioCommitUnknown, err)
 		}
 		return err
@@ -262,11 +267,15 @@ func (c *StudioTransferClient) PrepareStudioTransfer(ctx context.Context, org st
 }
 
 func (c *StudioTransferClient) StudioTransferStatus(ctx context.Context, i StudioWriteIntent) (StudioWriteStatus, error) {
+	return c.studioStatus(ctx, "get_setup_write_status", i)
+}
+
+func (c *StudioTransferClient) studioStatus(ctx context.Context, op string, i StudioWriteIntent) (StudioWriteStatus, error) {
 	var s StudioWriteStatus
 	if !i.valid() {
 		return s, errTransferInput
 	}
-	if err := c.transferCall(ctx, "get_setup_write_status", i, &s, "result_state", "applied", "terminal"); err != nil {
+	if err := c.transferCall(ctx, op, i, &s, "result_state", "applied", "terminal"); err != nil {
 		return StudioWriteStatus{}, err
 	}
 	switch s.ResultState {
