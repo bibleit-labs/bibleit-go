@@ -8,6 +8,7 @@
 | Broadcast SSH | Full validated Setup/read/write and lifecycle command surface, bounded decoding, exact-byte intents and explicit no-retry outcomes |
 | Conditional writes | Exact ETags and explicit caller-supplied idempotency keys; no automatic retries |
 | Live events | Bounded single HTTP polls with versioned snapshot validation |
+| Studio draft transfer | Dedicated workspace OAuth bridge client for exact-byte prepare, begin, inspect, append, commit, status and abort |
 | Registered OAuth | Separate website-origin client for metadata, consent URLs, code exchange, refresh and revocation |
 | Browser CLI authentication | Supported code exchange and logout, separate from resource REST |
 | SSH command protocol | Builders, decoders and typed domain helpers with an explicit caller-owned SSH executor |

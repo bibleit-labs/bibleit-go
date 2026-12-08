@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a dedicated Studio draft transfer client. After a lost commit response, check the signed intent status before explicitly replaying the same transfer.
+
 ## v0.5.2 — 2026-11-30
 
 - Recognize Studio draft creation and rename in workspace OAuth responses. Ordinary OAuth request scopes remain unchanged.
