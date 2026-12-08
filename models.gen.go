@@ -1738,20 +1738,21 @@ func (e McpOAuthProbeErrorError) Valid() bool {
 
 // Defines values for McpOAuthScope.
 const (
-	McpOAuthScopeBroadcastGet         McpOAuthScope = "broadcast.get"
-	McpOAuthScopeBroadcastSetupCreate McpOAuthScope = "broadcast.setup.create"
-	McpOAuthScopeBroadcastSetupRename McpOAuthScope = "broadcast.setup.rename"
-	McpOAuthScopeIdentityRead         McpOAuthScope = "identity.read"
-	McpOAuthScopeLiveCreate           McpOAuthScope = "live.create"
-	McpOAuthScopeLiveGet              McpOAuthScope = "live.get"
-	McpOAuthScopeLiveList             McpOAuthScope = "live.list"
-	McpOAuthScopeLiveQueueStage       McpOAuthScope = "live.queue.stage"
-	McpOAuthScopeLiveRename           McpOAuthScope = "live.rename"
-	McpOAuthScopeOfflineAccess        McpOAuthScope = "offline_access"
-	McpOAuthScopeTranslationGet       McpOAuthScope = "translation.get"
-	McpOAuthScopeTranslationList      McpOAuthScope = "translation.list"
-	McpOAuthScopeTranslationRead      McpOAuthScope = "translation.read"
-	McpOAuthScopeTranslationSearch    McpOAuthScope = "translation.search"
+	McpOAuthScopeBroadcastGet               McpOAuthScope = "broadcast.get"
+	McpOAuthScopeBroadcastSetupCreate       McpOAuthScope = "broadcast.setup.create"
+	McpOAuthScopeBroadcastSetupDefaultScene McpOAuthScope = "broadcast.setup.default_scene"
+	McpOAuthScopeBroadcastSetupRename       McpOAuthScope = "broadcast.setup.rename"
+	McpOAuthScopeIdentityRead               McpOAuthScope = "identity.read"
+	McpOAuthScopeLiveCreate                 McpOAuthScope = "live.create"
+	McpOAuthScopeLiveGet                    McpOAuthScope = "live.get"
+	McpOAuthScopeLiveList                   McpOAuthScope = "live.list"
+	McpOAuthScopeLiveQueueStage             McpOAuthScope = "live.queue.stage"
+	McpOAuthScopeLiveRename                 McpOAuthScope = "live.rename"
+	McpOAuthScopeOfflineAccess              McpOAuthScope = "offline_access"
+	McpOAuthScopeTranslationGet             McpOAuthScope = "translation.get"
+	McpOAuthScopeTranslationList            McpOAuthScope = "translation.list"
+	McpOAuthScopeTranslationRead            McpOAuthScope = "translation.read"
+	McpOAuthScopeTranslationSearch          McpOAuthScope = "translation.search"
 )
 
 // Valid indicates whether the value is a known member of the McpOAuthScope enum.
@@ -1760,6 +1761,8 @@ func (e McpOAuthScope) Valid() bool {
 	case McpOAuthScopeBroadcastGet:
 		return true
 	case McpOAuthScopeBroadcastSetupCreate:
+		return true
+	case McpOAuthScopeBroadcastSetupDefaultScene:
 		return true
 	case McpOAuthScopeBroadcastSetupRename:
 		return true
@@ -1792,9 +1795,10 @@ func (e McpOAuthScope) Valid() bool {
 
 // Defines values for McpWorkspaceScopes.
 const (
-	McpWorkspaceScopesBroadcastGet         McpWorkspaceScopes = "broadcast.get"
-	McpWorkspaceScopesBroadcastSetupCreate McpWorkspaceScopes = "broadcast.setup.create"
-	McpWorkspaceScopesBroadcastSetupRename McpWorkspaceScopes = "broadcast.setup.rename"
+	McpWorkspaceScopesBroadcastGet               McpWorkspaceScopes = "broadcast.get"
+	McpWorkspaceScopesBroadcastSetupCreate       McpWorkspaceScopes = "broadcast.setup.create"
+	McpWorkspaceScopesBroadcastSetupDefaultScene McpWorkspaceScopes = "broadcast.setup.default_scene"
+	McpWorkspaceScopesBroadcastSetupRename       McpWorkspaceScopes = "broadcast.setup.rename"
 )
 
 // Valid indicates whether the value is a known member of the McpWorkspaceScopes enum.
@@ -1803,6 +1807,8 @@ func (e McpWorkspaceScopes) Valid() bool {
 	case McpWorkspaceScopesBroadcastGet:
 		return true
 	case McpWorkspaceScopesBroadcastSetupCreate:
+		return true
+	case McpWorkspaceScopesBroadcastSetupDefaultScene:
 		return true
 	case McpWorkspaceScopesBroadcastSetupRename:
 		return true
@@ -1861,9 +1867,10 @@ func (e McpWorkspaceConsentErrorError) Valid() bool {
 
 // Defines values for McpWorkspacePermissionScopes.
 const (
-	McpWorkspacePermissionScopesBroadcastGet         McpWorkspacePermissionScopes = "broadcast.get"
-	McpWorkspacePermissionScopesBroadcastSetupCreate McpWorkspacePermissionScopes = "broadcast.setup.create"
-	McpWorkspacePermissionScopesBroadcastSetupRename McpWorkspacePermissionScopes = "broadcast.setup.rename"
+	McpWorkspacePermissionScopesBroadcastGet               McpWorkspacePermissionScopes = "broadcast.get"
+	McpWorkspacePermissionScopesBroadcastSetupCreate       McpWorkspacePermissionScopes = "broadcast.setup.create"
+	McpWorkspacePermissionScopesBroadcastSetupDefaultScene McpWorkspacePermissionScopes = "broadcast.setup.default_scene"
+	McpWorkspacePermissionScopesBroadcastSetupRename       McpWorkspacePermissionScopes = "broadcast.setup.rename"
 )
 
 // Valid indicates whether the value is a known member of the McpWorkspacePermissionScopes enum.
@@ -1872,6 +1879,8 @@ func (e McpWorkspacePermissionScopes) Valid() bool {
 	case McpWorkspacePermissionScopesBroadcastGet:
 		return true
 	case McpWorkspacePermissionScopesBroadcastSetupCreate:
+		return true
+	case McpWorkspacePermissionScopesBroadcastSetupDefaultScene:
 		return true
 	case McpWorkspacePermissionScopesBroadcastSetupRename:
 		return true
@@ -1969,22 +1978,23 @@ func (e OAuthErrorError) Valid() bool {
 
 // Defines values for OAuthGrantedScope.
 const (
-	OAuthGrantedScopeBroadcastGet         OAuthGrantedScope = "broadcast.get"
-	OAuthGrantedScopeBroadcastSetupCreate OAuthGrantedScope = "broadcast.setup.create"
-	OAuthGrantedScopeBroadcastSetupRename OAuthGrantedScope = "broadcast.setup.rename"
-	OAuthGrantedScopeIdentityRead         OAuthGrantedScope = "identity.read"
-	OAuthGrantedScopeLiveCreate           OAuthGrantedScope = "live.create"
-	OAuthGrantedScopeLiveDelete           OAuthGrantedScope = "live.delete"
-	OAuthGrantedScopeLiveGet              OAuthGrantedScope = "live.get"
-	OAuthGrantedScopeLiveList             OAuthGrantedScope = "live.list"
-	OAuthGrantedScopeLiveQueueStage       OAuthGrantedScope = "live.queue.stage"
-	OAuthGrantedScopeLiveRename           OAuthGrantedScope = "live.rename"
-	OAuthGrantedScopeLiveUpdate           OAuthGrantedScope = "live.update"
-	OAuthGrantedScopeOfflineAccess        OAuthGrantedScope = "offline_access"
-	OAuthGrantedScopeTranslationGet       OAuthGrantedScope = "translation.get"
-	OAuthGrantedScopeTranslationList      OAuthGrantedScope = "translation.list"
-	OAuthGrantedScopeTranslationRead      OAuthGrantedScope = "translation.read"
-	OAuthGrantedScopeTranslationSearch    OAuthGrantedScope = "translation.search"
+	OAuthGrantedScopeBroadcastGet               OAuthGrantedScope = "broadcast.get"
+	OAuthGrantedScopeBroadcastSetupCreate       OAuthGrantedScope = "broadcast.setup.create"
+	OAuthGrantedScopeBroadcastSetupDefaultScene OAuthGrantedScope = "broadcast.setup.default_scene"
+	OAuthGrantedScopeBroadcastSetupRename       OAuthGrantedScope = "broadcast.setup.rename"
+	OAuthGrantedScopeIdentityRead               OAuthGrantedScope = "identity.read"
+	OAuthGrantedScopeLiveCreate                 OAuthGrantedScope = "live.create"
+	OAuthGrantedScopeLiveDelete                 OAuthGrantedScope = "live.delete"
+	OAuthGrantedScopeLiveGet                    OAuthGrantedScope = "live.get"
+	OAuthGrantedScopeLiveList                   OAuthGrantedScope = "live.list"
+	OAuthGrantedScopeLiveQueueStage             OAuthGrantedScope = "live.queue.stage"
+	OAuthGrantedScopeLiveRename                 OAuthGrantedScope = "live.rename"
+	OAuthGrantedScopeLiveUpdate                 OAuthGrantedScope = "live.update"
+	OAuthGrantedScopeOfflineAccess              OAuthGrantedScope = "offline_access"
+	OAuthGrantedScopeTranslationGet             OAuthGrantedScope = "translation.get"
+	OAuthGrantedScopeTranslationList            OAuthGrantedScope = "translation.list"
+	OAuthGrantedScopeTranslationRead            OAuthGrantedScope = "translation.read"
+	OAuthGrantedScopeTranslationSearch          OAuthGrantedScope = "translation.search"
 )
 
 // Valid indicates whether the value is a known member of the OAuthGrantedScope enum.
@@ -1993,6 +2003,8 @@ func (e OAuthGrantedScope) Valid() bool {
 	case OAuthGrantedScopeBroadcastGet:
 		return true
 	case OAuthGrantedScopeBroadcastSetupCreate:
+		return true
+	case OAuthGrantedScopeBroadcastSetupDefaultScene:
 		return true
 	case OAuthGrantedScopeBroadcastSetupRename:
 		return true
@@ -3065,6 +3077,420 @@ func (e DecideMcpOAuthFormdataBodyDecision) Valid() bool {
 	}
 }
 
+// Defines values for AbortMcpBroadcastSetupTransfer409JSONResponseBodyError.
+const (
+	AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict        AbortMcpBroadcastSetupTransfer409JSONResponseBodyError = "chunk_conflict"
+	AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload     AbortMcpBroadcastSetupTransfer409JSONResponseBodyError = "incomplete_upload"
+	AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset        AbortMcpBroadcastSetupTransfer409JSONResponseBodyError = "invalid_offset"
+	AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch      AbortMcpBroadcastSetupTransfer409JSONResponseBodyError = "request_mismatch"
+	AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery AbortMcpBroadcastSetupTransfer409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the AbortMcpBroadcastSetupTransfer409JSONResponseBodyError enum.
+func (e AbortMcpBroadcastSetupTransfer409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict:
+		return true
+	case AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload:
+		return true
+	case AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset:
+		return true
+	case AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case AbortMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbortMcpBroadcastSetupTransfer410JSONResponseBodyError.
+const (
+	AbortMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired AbortMcpBroadcastSetupTransfer410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the AbortMcpBroadcastSetupTransfer410JSONResponseBodyError enum.
+func (e AbortMcpBroadcastSetupTransfer410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case AbortMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbortMcpBroadcastSetupTransfer503JSONResponseBodyError.
+const (
+	AbortMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown         AbortMcpBroadcastSetupTransfer503JSONResponseBodyError = "outcome_unknown"
+	AbortMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable AbortMcpBroadcastSetupTransfer503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the AbortMcpBroadcastSetupTransfer503JSONResponseBodyError enum.
+func (e AbortMcpBroadcastSetupTransfer503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case AbortMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case AbortMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppendMcpBroadcastSetupTransfer409JSONResponseBodyError.
+const (
+	AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict        AppendMcpBroadcastSetupTransfer409JSONResponseBodyError = "chunk_conflict"
+	AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload     AppendMcpBroadcastSetupTransfer409JSONResponseBodyError = "incomplete_upload"
+	AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset        AppendMcpBroadcastSetupTransfer409JSONResponseBodyError = "invalid_offset"
+	AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch      AppendMcpBroadcastSetupTransfer409JSONResponseBodyError = "request_mismatch"
+	AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery AppendMcpBroadcastSetupTransfer409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the AppendMcpBroadcastSetupTransfer409JSONResponseBodyError enum.
+func (e AppendMcpBroadcastSetupTransfer409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict:
+		return true
+	case AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload:
+		return true
+	case AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset:
+		return true
+	case AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case AppendMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppendMcpBroadcastSetupTransfer410JSONResponseBodyError.
+const (
+	AppendMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired AppendMcpBroadcastSetupTransfer410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the AppendMcpBroadcastSetupTransfer410JSONResponseBodyError enum.
+func (e AppendMcpBroadcastSetupTransfer410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case AppendMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppendMcpBroadcastSetupTransfer503JSONResponseBodyError.
+const (
+	AppendMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown         AppendMcpBroadcastSetupTransfer503JSONResponseBodyError = "outcome_unknown"
+	AppendMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable AppendMcpBroadcastSetupTransfer503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the AppendMcpBroadcastSetupTransfer503JSONResponseBodyError enum.
+func (e AppendMcpBroadcastSetupTransfer503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case AppendMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case AppendMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BeginMcpBroadcastSetupTransfer409JSONResponseBodyError.
+const (
+	BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict        BeginMcpBroadcastSetupTransfer409JSONResponseBodyError = "chunk_conflict"
+	BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload     BeginMcpBroadcastSetupTransfer409JSONResponseBodyError = "incomplete_upload"
+	BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset        BeginMcpBroadcastSetupTransfer409JSONResponseBodyError = "invalid_offset"
+	BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch      BeginMcpBroadcastSetupTransfer409JSONResponseBodyError = "request_mismatch"
+	BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery BeginMcpBroadcastSetupTransfer409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the BeginMcpBroadcastSetupTransfer409JSONResponseBodyError enum.
+func (e BeginMcpBroadcastSetupTransfer409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict:
+		return true
+	case BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload:
+		return true
+	case BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset:
+		return true
+	case BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case BeginMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BeginMcpBroadcastSetupTransfer410JSONResponseBodyError.
+const (
+	BeginMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired BeginMcpBroadcastSetupTransfer410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the BeginMcpBroadcastSetupTransfer410JSONResponseBodyError enum.
+func (e BeginMcpBroadcastSetupTransfer410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case BeginMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BeginMcpBroadcastSetupTransfer503JSONResponseBodyError.
+const (
+	BeginMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown         BeginMcpBroadcastSetupTransfer503JSONResponseBodyError = "outcome_unknown"
+	BeginMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable BeginMcpBroadcastSetupTransfer503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the BeginMcpBroadcastSetupTransfer503JSONResponseBodyError enum.
+func (e BeginMcpBroadcastSetupTransfer503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case BeginMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case BeginMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpDefaultScene200JSONResponseBodyResultState.
+const (
+	CommitMcpDefaultScene200JSONResponseBodyResultStateApplied                CommitMcpDefaultScene200JSONResponseBodyResultState = "applied"
+	CommitMcpDefaultScene200JSONResponseBodyResultStateAppliedReceiptExpired  CommitMcpDefaultScene200JSONResponseBodyResultState = "applied_receipt_expired"
+	CommitMcpDefaultScene200JSONResponseBodyResultStateRejected               CommitMcpDefaultScene200JSONResponseBodyResultState = "rejected"
+	CommitMcpDefaultScene200JSONResponseBodyResultStateRejectedReceiptExpired CommitMcpDefaultScene200JSONResponseBodyResultState = "rejected_receipt_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpDefaultScene200JSONResponseBodyResultState enum.
+func (e CommitMcpDefaultScene200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case CommitMcpDefaultScene200JSONResponseBodyResultStateApplied:
+		return true
+	case CommitMcpDefaultScene200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case CommitMcpDefaultScene200JSONResponseBodyResultStateRejected:
+		return true
+	case CommitMcpDefaultScene200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpDefaultScene409JSONResponseBodyError.
+const (
+	CommitMcpDefaultScene409JSONResponseBodyErrorRequestMismatch      CommitMcpDefaultScene409JSONResponseBodyError = "request_mismatch"
+	CommitMcpDefaultScene409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpDefaultScene409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpDefaultScene409JSONResponseBodyError enum.
+func (e CommitMcpDefaultScene409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpDefaultScene409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpDefaultScene409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpDefaultScene410JSONResponseBodyError.
+const (
+	CommitMcpDefaultScene410JSONResponseBodyErrorRequestExpired CommitMcpDefaultScene410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpDefaultScene410JSONResponseBodyError enum.
+func (e CommitMcpDefaultScene410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpDefaultScene410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpDefaultScene503JSONResponseBodyError.
+const (
+	CommitMcpDefaultScene503JSONResponseBodyErrorOutcomeUnknown         CommitMcpDefaultScene503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpDefaultScene503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpDefaultScene503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpDefaultScene503JSONResponseBodyError enum.
+func (e CommitMcpDefaultScene503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpDefaultScene503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpDefaultScene503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState.
+const (
+	CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateApplied                CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState = "applied"
+	CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateAppliedReceiptExpired  CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState = "applied_receipt_expired"
+	CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateRejected               CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState = "rejected"
+	CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateRejectedReceiptExpired CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState = "rejected_receipt_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState enum.
+func (e CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateApplied:
+		return true
+	case CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateRejected:
+		return true
+	case CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupTransfer409JSONResponseBodyError.
+const (
+	CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict        CommitMcpBroadcastSetupTransfer409JSONResponseBodyError = "chunk_conflict"
+	CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload     CommitMcpBroadcastSetupTransfer409JSONResponseBodyError = "incomplete_upload"
+	CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset        CommitMcpBroadcastSetupTransfer409JSONResponseBodyError = "invalid_offset"
+	CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch      CommitMcpBroadcastSetupTransfer409JSONResponseBodyError = "request_mismatch"
+	CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpBroadcastSetupTransfer409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupTransfer409JSONResponseBodyError enum.
+func (e CommitMcpBroadcastSetupTransfer409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict:
+		return true
+	case CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload:
+		return true
+	case CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset:
+		return true
+	case CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupTransfer410JSONResponseBodyError.
+const (
+	CommitMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired CommitMcpBroadcastSetupTransfer410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupTransfer410JSONResponseBodyError enum.
+func (e CommitMcpBroadcastSetupTransfer410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupTransfer503JSONResponseBodyError.
+const (
+	CommitMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown         CommitMcpBroadcastSetupTransfer503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpBroadcastSetupTransfer503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupTransfer503JSONResponseBodyError enum.
+func (e CommitMcpBroadcastSetupTransfer503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState.
+const (
+	CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateApplied                CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState = "applied"
+	CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateAppliedReceiptExpired  CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState = "applied_receipt_expired"
+	CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateRejected               CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState = "rejected"
+	CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateRejectedReceiptExpired CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState = "rejected_receipt_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState enum.
+func (e CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateApplied:
+		return true
+	case CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateRejected:
+		return true
+	case CommitMcpBroadcastSetupWrite200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupWrite409JSONResponseBodyError.
+const (
+	CommitMcpBroadcastSetupWrite409JSONResponseBodyErrorRequestMismatch      CommitMcpBroadcastSetupWrite409JSONResponseBodyError = "request_mismatch"
+	CommitMcpBroadcastSetupWrite409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpBroadcastSetupWrite409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupWrite409JSONResponseBodyError enum.
+func (e CommitMcpBroadcastSetupWrite409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupWrite409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpBroadcastSetupWrite409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupWrite410JSONResponseBodyError.
+const (
+	CommitMcpBroadcastSetupWrite410JSONResponseBodyErrorRequestExpired CommitMcpBroadcastSetupWrite410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupWrite410JSONResponseBodyError enum.
+func (e CommitMcpBroadcastSetupWrite410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupWrite410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpBroadcastSetupWrite503JSONResponseBodyError.
+const (
+	CommitMcpBroadcastSetupWrite503JSONResponseBodyErrorOutcomeUnknown         CommitMcpBroadcastSetupWrite503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpBroadcastSetupWrite503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpBroadcastSetupWrite503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpBroadcastSetupWrite503JSONResponseBodyError enum.
+func (e CommitMcpBroadcastSetupWrite503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpBroadcastSetupWrite503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpBroadcastSetupWrite503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateMcpBroadcastSetup409JSONResponseBodyError.
 const (
 	CreateMcpBroadcastSetup409JSONResponseBodyErrorIdempotencyConflict   CreateMcpBroadcastSetup409JSONResponseBodyError = "idempotency_conflict"
@@ -3083,6 +3509,156 @@ func (e CreateMcpBroadcastSetup409JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for GetMcpDefaultSceneStatus200JSONResponseBodyResultState.
+const (
+	GetMcpDefaultSceneStatus200JSONResponseBodyResultStateApplied                GetMcpDefaultSceneStatus200JSONResponseBodyResultState = "applied"
+	GetMcpDefaultSceneStatus200JSONResponseBodyResultStateAppliedReceiptExpired  GetMcpDefaultSceneStatus200JSONResponseBodyResultState = "applied_receipt_expired"
+	GetMcpDefaultSceneStatus200JSONResponseBodyResultStateNotSeen                GetMcpDefaultSceneStatus200JSONResponseBodyResultState = "not_seen"
+	GetMcpDefaultSceneStatus200JSONResponseBodyResultStateRejected               GetMcpDefaultSceneStatus200JSONResponseBodyResultState = "rejected"
+	GetMcpDefaultSceneStatus200JSONResponseBodyResultStateRejectedReceiptExpired GetMcpDefaultSceneStatus200JSONResponseBodyResultState = "rejected_receipt_expired"
+	GetMcpDefaultSceneStatus200JSONResponseBodyResultStateRequestExpired         GetMcpDefaultSceneStatus200JSONResponseBodyResultState = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpDefaultSceneStatus200JSONResponseBodyResultState enum.
+func (e GetMcpDefaultSceneStatus200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case GetMcpDefaultSceneStatus200JSONResponseBodyResultStateApplied:
+		return true
+	case GetMcpDefaultSceneStatus200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case GetMcpDefaultSceneStatus200JSONResponseBodyResultStateNotSeen:
+		return true
+	case GetMcpDefaultSceneStatus200JSONResponseBodyResultStateRejected:
+		return true
+	case GetMcpDefaultSceneStatus200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	case GetMcpDefaultSceneStatus200JSONResponseBodyResultStateRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpDefaultSceneStatus409JSONResponseBodyError.
+const (
+	GetMcpDefaultSceneStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpDefaultSceneStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpDefaultSceneStatus409JSONResponseBodyError enum.
+func (e GetMcpDefaultSceneStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpDefaultSceneStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState.
+const (
+	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateApplied                GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "applied"
+	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateAppliedReceiptExpired  GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "applied_receipt_expired"
+	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateNotSeen                GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "not_seen"
+	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateRejected               GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "rejected"
+	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateRejectedReceiptExpired GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "rejected_receipt_expired"
+	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateRequestExpired         GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState enum.
+func (e GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateApplied:
+		return true
+	case GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateNotSeen:
+		return true
+	case GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateRejected:
+		return true
+	case GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	case GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError.
+const (
+	GetMcpBroadcastSetupWriteStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError enum.
+func (e GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpBroadcastSetupWriteStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InspectMcpBroadcastSetupTransfer409JSONResponseBodyError.
+const (
+	InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict        InspectMcpBroadcastSetupTransfer409JSONResponseBodyError = "chunk_conflict"
+	InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload     InspectMcpBroadcastSetupTransfer409JSONResponseBodyError = "incomplete_upload"
+	InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset        InspectMcpBroadcastSetupTransfer409JSONResponseBodyError = "invalid_offset"
+	InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch      InspectMcpBroadcastSetupTransfer409JSONResponseBodyError = "request_mismatch"
+	InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery InspectMcpBroadcastSetupTransfer409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the InspectMcpBroadcastSetupTransfer409JSONResponseBodyError enum.
+func (e InspectMcpBroadcastSetupTransfer409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorChunkConflict:
+		return true
+	case InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorIncompleteUpload:
+		return true
+	case InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorInvalidOffset:
+		return true
+	case InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case InspectMcpBroadcastSetupTransfer409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InspectMcpBroadcastSetupTransfer410JSONResponseBodyError.
+const (
+	InspectMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired InspectMcpBroadcastSetupTransfer410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the InspectMcpBroadcastSetupTransfer410JSONResponseBodyError enum.
+func (e InspectMcpBroadcastSetupTransfer410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case InspectMcpBroadcastSetupTransfer410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InspectMcpBroadcastSetupTransfer503JSONResponseBodyError.
+const (
+	InspectMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown         InspectMcpBroadcastSetupTransfer503JSONResponseBodyError = "outcome_unknown"
+	InspectMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable InspectMcpBroadcastSetupTransfer503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the InspectMcpBroadcastSetupTransfer503JSONResponseBodyError enum.
+func (e InspectMcpBroadcastSetupTransfer503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case InspectMcpBroadcastSetupTransfer503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case InspectMcpBroadcastSetupTransfer503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListMcpBroadcastSetupsJSONBodyAfter1.
 const (
 	ListMcpBroadcastSetupsJSONBodyAfter1Empty ListMcpBroadcastSetupsJSONBodyAfter1 = ""
@@ -3092,6 +3668,51 @@ const (
 func (e ListMcpBroadcastSetupsJSONBodyAfter1) Valid() bool {
 	switch e {
 	case ListMcpBroadcastSetupsJSONBodyAfter1Empty:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpDefaultScene409JSONResponseBodyError.
+const (
+	PrepareMcpDefaultScene409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpDefaultScene409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpDefaultScene409JSONResponseBodyError enum.
+func (e PrepareMcpDefaultScene409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpDefaultScene409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpDefaultScene412JSONResponseBodyError.
+const (
+	PrepareMcpDefaultScene412JSONResponseBodyErrorStaleRevision PrepareMcpDefaultScene412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpDefaultScene412JSONResponseBodyError enum.
+func (e PrepareMcpDefaultScene412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpDefaultScene412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpBroadcastSetupWrite409JSONResponseBodyError.
+const (
+	PrepareMcpBroadcastSetupWrite409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpBroadcastSetupWrite409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpBroadcastSetupWrite409JSONResponseBodyError enum.
+func (e PrepareMcpBroadcastSetupWrite409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpBroadcastSetupWrite409JSONResponseBodyErrorUnknownAfterRecovery:
 		return true
 	default:
 		return false
@@ -3118,13 +3739,13 @@ func (e RenameMcpBroadcastSetup409JSONResponseBodyError) Valid() bool {
 
 // Defines values for RenameMcpBroadcastSetup412JSONResponseBodyError.
 const (
-	StaleRevision RenameMcpBroadcastSetup412JSONResponseBodyError = "stale_revision"
+	RenameMcpBroadcastSetup412JSONResponseBodyErrorStaleRevision RenameMcpBroadcastSetup412JSONResponseBodyError = "stale_revision"
 )
 
 // Valid indicates whether the value is a known member of the RenameMcpBroadcastSetup412JSONResponseBodyError enum.
 func (e RenameMcpBroadcastSetup412JSONResponseBodyError) Valid() bool {
 	switch e {
-	case StaleRevision:
+	case RenameMcpBroadcastSetup412JSONResponseBodyErrorStaleRevision:
 		return true
 	default:
 		return false
@@ -4628,6 +5249,16 @@ type McpOAuthProbeErrorError string
 // McpOAuthScope Scopes advertised by the MCP resource issuer. Preparation scopes require explicit client approval and new consent; existing grants remain unchanged. This is separate from ordinary REST authorization scopes.
 type McpOAuthScope string
 
+// McpSetupTransferProgress defines model for McpSetupTransferProgress.
+type McpSetupTransferProgress struct {
+	ChunkBytes    int64  `json:"chunk_bytes"`
+	Conflict      bool   `json:"conflict"`
+	NextOffset    int64  `json:"next_offset"`
+	PayloadBytes  int64  `json:"payload_bytes"`
+	ReceivedBytes int64  `json:"received_bytes"`
+	TransferID    string `json:"transfer_id"`
+}
+
 // McpWorkspace defines model for McpWorkspace.
 type McpWorkspace struct {
 	ID     string               `json:"id"`
@@ -5725,9 +6356,248 @@ type DecideMcpOAuthParams struct {
 // DecideMcpOAuthFormdataBodyDecision defines parameters for DecideMcpOAuth.
 type DecideMcpOAuthFormdataBodyDecision string
 
+// AbortMcpBroadcastSetupTransferJSONBody defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransferJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+	TransferID     string `json:"transfer_id"`
+}
+
+// AbortMcpBroadcastSetupTransfer200JSONResponseBody defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer200JSONResponseBody struct {
+	Aborted bool `json:"aborted"`
+}
+
+// AbortMcpBroadcastSetupTransfer409JSONResponseBodyError defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer409JSONResponseBodyError string
+
+// AbortMcpBroadcastSetupTransfer409JSONResponseBody defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer409JSONResponseBody struct {
+	Error AbortMcpBroadcastSetupTransfer409JSONResponseBodyError `json:"error"`
+}
+
+// AbortMcpBroadcastSetupTransfer410JSONResponseBodyError defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer410JSONResponseBodyError string
+
+// AbortMcpBroadcastSetupTransfer410JSONResponseBody defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer410JSONResponseBody struct {
+	Error AbortMcpBroadcastSetupTransfer410JSONResponseBodyError `json:"error"`
+}
+
+// AbortMcpBroadcastSetupTransfer503JSONResponseBodyError defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer503JSONResponseBodyError string
+
+// AbortMcpBroadcastSetupTransfer503JSONResponseBody defines parameters for AbortMcpBroadcastSetupTransfer.
+type AbortMcpBroadcastSetupTransfer503JSONResponseBody struct {
+	Error AbortMcpBroadcastSetupTransfer503JSONResponseBodyError `json:"error"`
+}
+
+// AppendMcpBroadcastSetupTransferJSONBody defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransferJSONBody struct {
+	DataBase64     string `json:"data_base64"`
+	Offset         int64  `json:"offset"`
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+	TransferID     string `json:"transfer_id"`
+}
+
+// AppendMcpBroadcastSetupTransfer200JSONResponseBody defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer200JSONResponseBody struct {
+	NextOffset    int64 `json:"next_offset"`
+	ReceivedBytes int64 `json:"received_bytes"`
+}
+
+// AppendMcpBroadcastSetupTransfer409JSONResponseBodyError defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer409JSONResponseBodyError string
+
+// AppendMcpBroadcastSetupTransfer409JSONResponseBody defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer409JSONResponseBody struct {
+	Error AppendMcpBroadcastSetupTransfer409JSONResponseBodyError `json:"error"`
+}
+
+// AppendMcpBroadcastSetupTransfer410JSONResponseBodyError defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer410JSONResponseBodyError string
+
+// AppendMcpBroadcastSetupTransfer410JSONResponseBody defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer410JSONResponseBody struct {
+	Error AppendMcpBroadcastSetupTransfer410JSONResponseBodyError `json:"error"`
+}
+
+// AppendMcpBroadcastSetupTransfer503JSONResponseBodyError defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer503JSONResponseBodyError string
+
+// AppendMcpBroadcastSetupTransfer503JSONResponseBody defines parameters for AppendMcpBroadcastSetupTransfer.
+type AppendMcpBroadcastSetupTransfer503JSONResponseBody struct {
+	Error AppendMcpBroadcastSetupTransfer503JSONResponseBodyError `json:"error"`
+}
+
+// BeginMcpBroadcastSetupTransferJSONBody defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransferJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// BeginMcpBroadcastSetupTransfer409JSONResponseBodyError defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransfer409JSONResponseBodyError string
+
+// BeginMcpBroadcastSetupTransfer409JSONResponseBody defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransfer409JSONResponseBody struct {
+	Error BeginMcpBroadcastSetupTransfer409JSONResponseBodyError `json:"error"`
+}
+
+// BeginMcpBroadcastSetupTransfer410JSONResponseBodyError defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransfer410JSONResponseBodyError string
+
+// BeginMcpBroadcastSetupTransfer410JSONResponseBody defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransfer410JSONResponseBody struct {
+	Error BeginMcpBroadcastSetupTransfer410JSONResponseBodyError `json:"error"`
+}
+
+// BeginMcpBroadcastSetupTransfer503JSONResponseBodyError defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransfer503JSONResponseBodyError string
+
+// BeginMcpBroadcastSetupTransfer503JSONResponseBody defines parameters for BeginMcpBroadcastSetupTransfer.
+type BeginMcpBroadcastSetupTransfer503JSONResponseBody struct {
+	Error BeginMcpBroadcastSetupTransfer503JSONResponseBodyError `json:"error"`
+}
+
 // GetMcpBroadcastChannelJSONBody defines parameters for GetMcpBroadcastChannel.
 type GetMcpBroadcastChannelJSONBody struct {
 	OrganizationID string `json:"organization_id"`
+}
+
+// CommitMcpDefaultSceneJSONBody defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultSceneJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+	SceneID        string `json:"scene_id"`
+}
+
+// CommitMcpDefaultScene200JSONResponseBodyResultState defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene200JSONResponseBodyResultState string
+
+// CommitMcpDefaultScene200JSONResponseBody defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene200JSONResponseBody struct {
+	Applied     bool                                                `json:"applied"`
+	ID          *string                                             `json:"id,omitempty"`
+	Replayed    bool                                                `json:"replayed"`
+	ResultState CommitMcpDefaultScene200JSONResponseBodyResultState `json:"result_state"`
+	Revision    *int64                                              `json:"revision,omitempty"`
+	Terminal    bool                                                `json:"terminal"`
+}
+
+// CommitMcpDefaultScene409JSONResponseBodyError defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene409JSONResponseBodyError string
+
+// CommitMcpDefaultScene409JSONResponseBody defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene409JSONResponseBody struct {
+	Error CommitMcpDefaultScene409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpDefaultScene410JSONResponseBodyError defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene410JSONResponseBodyError string
+
+// CommitMcpDefaultScene410JSONResponseBody defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene410JSONResponseBody struct {
+	Error CommitMcpDefaultScene410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpDefaultScene503JSONResponseBodyError defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene503JSONResponseBodyError string
+
+// CommitMcpDefaultScene503JSONResponseBody defines parameters for CommitMcpDefaultScene.
+type CommitMcpDefaultScene503JSONResponseBody struct {
+	Error CommitMcpDefaultScene503JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpBroadcastSetupTransferJSONBody defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransferJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+	TransferID     string `json:"transfer_id"`
+}
+
+// CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState string
+
+// CommitMcpBroadcastSetupTransfer200JSONResponseBody defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer200JSONResponseBody struct {
+	Applied     bool                                                          `json:"applied"`
+	ID          *string                                                       `json:"id,omitempty"`
+	Replayed    bool                                                          `json:"replayed"`
+	ResultState CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState `json:"result_state"`
+	Revision    *int64                                                        `json:"revision,omitempty"`
+	Terminal    bool                                                          `json:"terminal"`
+}
+
+// CommitMcpBroadcastSetupTransfer409JSONResponseBodyError defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer409JSONResponseBodyError string
+
+// CommitMcpBroadcastSetupTransfer409JSONResponseBody defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer409JSONResponseBody struct {
+	Error CommitMcpBroadcastSetupTransfer409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpBroadcastSetupTransfer410JSONResponseBodyError defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer410JSONResponseBodyError string
+
+// CommitMcpBroadcastSetupTransfer410JSONResponseBody defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer410JSONResponseBody struct {
+	Error CommitMcpBroadcastSetupTransfer410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpBroadcastSetupTransfer503JSONResponseBodyError defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer503JSONResponseBodyError string
+
+// CommitMcpBroadcastSetupTransfer503JSONResponseBody defines parameters for CommitMcpBroadcastSetupTransfer.
+type CommitMcpBroadcastSetupTransfer503JSONResponseBody struct {
+	Error CommitMcpBroadcastSetupTransfer503JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpBroadcastSetupWriteJSONBody defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWriteJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+
+	// Payload Original JSON text in UTF-8, at most 1024 bytes, with exactly one name field.
+	Payload   string `json:"payload"`
+	RequestID string `json:"request_id"`
+}
+
+// CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState string
+
+// CommitMcpBroadcastSetupWrite200JSONResponseBody defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite200JSONResponseBody struct {
+	Applied     bool                                                       `json:"applied"`
+	ID          *string                                                    `json:"id,omitempty"`
+	Replayed    bool                                                       `json:"replayed"`
+	ResultState CommitMcpBroadcastSetupWrite200JSONResponseBodyResultState `json:"result_state"`
+	Revision    *int64                                                     `json:"revision,omitempty"`
+	Terminal    bool                                                       `json:"terminal"`
+}
+
+// CommitMcpBroadcastSetupWrite409JSONResponseBodyError defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite409JSONResponseBodyError string
+
+// CommitMcpBroadcastSetupWrite409JSONResponseBody defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite409JSONResponseBody struct {
+	Error CommitMcpBroadcastSetupWrite409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpBroadcastSetupWrite410JSONResponseBodyError defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite410JSONResponseBodyError string
+
+// CommitMcpBroadcastSetupWrite410JSONResponseBody defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite410JSONResponseBody struct {
+	Error CommitMcpBroadcastSetupWrite410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpBroadcastSetupWrite503JSONResponseBodyError defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite503JSONResponseBodyError string
+
+// CommitMcpBroadcastSetupWrite503JSONResponseBody defines parameters for CommitMcpBroadcastSetupWrite.
+type CommitMcpBroadcastSetupWrite503JSONResponseBody struct {
+	Error CommitMcpBroadcastSetupWrite503JSONResponseBodyError `json:"error"`
 }
 
 // CreateMcpBroadcastSetupJSONBody defines parameters for CreateMcpBroadcastSetup.
@@ -5758,10 +6628,89 @@ type ListMcpBroadcastEventsJSONBody struct {
 	OrganizationID string `json:"organization_id"`
 }
 
+// GetMcpDefaultSceneStatusJSONBody defines parameters for GetMcpDefaultSceneStatus.
+type GetMcpDefaultSceneStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpDefaultSceneStatus200JSONResponseBodyResultState defines parameters for GetMcpDefaultSceneStatus.
+type GetMcpDefaultSceneStatus200JSONResponseBodyResultState string
+
+// GetMcpDefaultSceneStatus200JSONResponseBody defines parameters for GetMcpDefaultSceneStatus.
+type GetMcpDefaultSceneStatus200JSONResponseBody struct {
+	Applied     bool                                                   `json:"applied"`
+	ResultState GetMcpDefaultSceneStatus200JSONResponseBodyResultState `json:"result_state"`
+	Terminal    bool                                                   `json:"terminal"`
+}
+
+// GetMcpDefaultSceneStatus409JSONResponseBodyError defines parameters for GetMcpDefaultSceneStatus.
+type GetMcpDefaultSceneStatus409JSONResponseBodyError string
+
+// GetMcpDefaultSceneStatus409JSONResponseBody defines parameters for GetMcpDefaultSceneStatus.
+type GetMcpDefaultSceneStatus409JSONResponseBody struct {
+	Error GetMcpDefaultSceneStatus409JSONResponseBodyError `json:"error"`
+}
+
 // GetMcpBroadcastSetupJSONBody defines parameters for GetMcpBroadcastSetup.
 type GetMcpBroadcastSetupJSONBody struct {
 	OrganizationID string `json:"organization_id"`
 	SetupID        string `json:"setup_id"`
+}
+
+// GetMcpBroadcastSetupWriteStatusJSONBody defines parameters for GetMcpBroadcastSetupWriteStatus.
+type GetMcpBroadcastSetupWriteStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState defines parameters for GetMcpBroadcastSetupWriteStatus.
+type GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState string
+
+// GetMcpBroadcastSetupWriteStatus200JSONResponseBody defines parameters for GetMcpBroadcastSetupWriteStatus.
+type GetMcpBroadcastSetupWriteStatus200JSONResponseBody struct {
+	Applied     bool                                                          `json:"applied"`
+	ResultState GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState `json:"result_state"`
+	Terminal    bool                                                          `json:"terminal"`
+}
+
+// GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError defines parameters for GetMcpBroadcastSetupWriteStatus.
+type GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError string
+
+// GetMcpBroadcastSetupWriteStatus409JSONResponseBody defines parameters for GetMcpBroadcastSetupWriteStatus.
+type GetMcpBroadcastSetupWriteStatus409JSONResponseBody struct {
+	Error GetMcpBroadcastSetupWriteStatus409JSONResponseBodyError `json:"error"`
+}
+
+// InspectMcpBroadcastSetupTransferJSONBody defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransferJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+	TransferID     string `json:"transfer_id"`
+}
+
+// InspectMcpBroadcastSetupTransfer409JSONResponseBodyError defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransfer409JSONResponseBodyError string
+
+// InspectMcpBroadcastSetupTransfer409JSONResponseBody defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransfer409JSONResponseBody struct {
+	Error InspectMcpBroadcastSetupTransfer409JSONResponseBodyError `json:"error"`
+}
+
+// InspectMcpBroadcastSetupTransfer410JSONResponseBodyError defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransfer410JSONResponseBodyError string
+
+// InspectMcpBroadcastSetupTransfer410JSONResponseBody defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransfer410JSONResponseBody struct {
+	Error InspectMcpBroadcastSetupTransfer410JSONResponseBodyError `json:"error"`
+}
+
+// InspectMcpBroadcastSetupTransfer503JSONResponseBodyError defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransfer503JSONResponseBodyError string
+
+// InspectMcpBroadcastSetupTransfer503JSONResponseBody defines parameters for InspectMcpBroadcastSetupTransfer.
+type InspectMcpBroadcastSetupTransfer503JSONResponseBody struct {
+	Error InspectMcpBroadcastSetupTransfer503JSONResponseBodyError `json:"error"`
 }
 
 // ListMcpBroadcastSetupsJSONBody defines parameters for ListMcpBroadcastSetups.
@@ -5794,6 +6743,60 @@ type GetMcpBroadcastOperationJSONBody struct {
 // GetMcpBroadcastPreflightJSONBody defines parameters for GetMcpBroadcastPreflight.
 type GetMcpBroadcastPreflightJSONBody struct {
 	OrganizationID string `json:"organization_id"`
+}
+
+// PrepareMcpDefaultSceneJSONBody defines parameters for PrepareMcpDefaultScene.
+type PrepareMcpDefaultSceneJSONBody struct {
+	ExpectedRevision int64  `json:"expected_revision"`
+	OrganizationID   string `json:"organization_id"`
+	SceneID          string `json:"scene_id"`
+	SetupID          string `json:"setup_id"`
+}
+
+// PrepareMcpDefaultScene200JSONResponseBody defines parameters for PrepareMcpDefaultScene.
+type PrepareMcpDefaultScene200JSONResponseBody struct {
+	// ExpiresAt Unix time in seconds
+	ExpiresAt int64  `json:"expires_at"`
+	RequestID string `json:"request_id"`
+}
+
+// PrepareMcpDefaultScene409JSONResponseBodyError defines parameters for PrepareMcpDefaultScene.
+type PrepareMcpDefaultScene409JSONResponseBodyError string
+
+// PrepareMcpDefaultScene409JSONResponseBody defines parameters for PrepareMcpDefaultScene.
+type PrepareMcpDefaultScene409JSONResponseBody struct {
+	Error PrepareMcpDefaultScene409JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpDefaultScene412JSONResponseBodyError defines parameters for PrepareMcpDefaultScene.
+type PrepareMcpDefaultScene412JSONResponseBodyError string
+
+// PrepareMcpDefaultScene412JSONResponseBody defines parameters for PrepareMcpDefaultScene.
+type PrepareMcpDefaultScene412JSONResponseBody struct {
+	Error PrepareMcpDefaultScene412JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpBroadcastSetupWriteJSONBody defines parameters for PrepareMcpBroadcastSetupWrite.
+type PrepareMcpBroadcastSetupWriteJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	PayloadBytes   int64  `json:"payload_bytes"`
+	PayloadSha256  string `json:"payload_sha256"`
+}
+
+// PrepareMcpBroadcastSetupWrite200JSONResponseBody defines parameters for PrepareMcpBroadcastSetupWrite.
+type PrepareMcpBroadcastSetupWrite200JSONResponseBody struct {
+	// ExpiresAt Unix time in seconds
+	ExpiresAt int64  `json:"expires_at"`
+	InputHash string `json:"input_hash"`
+	RequestID string `json:"request_id"`
+}
+
+// PrepareMcpBroadcastSetupWrite409JSONResponseBodyError defines parameters for PrepareMcpBroadcastSetupWrite.
+type PrepareMcpBroadcastSetupWrite409JSONResponseBodyError string
+
+// PrepareMcpBroadcastSetupWrite409JSONResponseBody defines parameters for PrepareMcpBroadcastSetupWrite.
+type PrepareMcpBroadcastSetupWrite409JSONResponseBody struct {
+	Error PrepareMcpBroadcastSetupWrite409JSONResponseBodyError `json:"error"`
 }
 
 // ListMcpBroadcastProfilesJSONBody defines parameters for ListMcpBroadcastProfiles.
@@ -6244,8 +7247,26 @@ type DecideOAuthConsentFormdataRequestBody DecideOAuthConsentFormdataBody
 // DecideMcpOAuthFormdataRequestBody defines body for DecideMcpOAuth for application/x-www-form-urlencoded ContentType.
 type DecideMcpOAuthFormdataRequestBody DecideMcpOAuthFormdataBody
 
+// AbortMcpBroadcastSetupTransferJSONRequestBody defines body for AbortMcpBroadcastSetupTransfer for application/json ContentType.
+type AbortMcpBroadcastSetupTransferJSONRequestBody AbortMcpBroadcastSetupTransferJSONBody
+
+// AppendMcpBroadcastSetupTransferJSONRequestBody defines body for AppendMcpBroadcastSetupTransfer for application/json ContentType.
+type AppendMcpBroadcastSetupTransferJSONRequestBody AppendMcpBroadcastSetupTransferJSONBody
+
+// BeginMcpBroadcastSetupTransferJSONRequestBody defines body for BeginMcpBroadcastSetupTransfer for application/json ContentType.
+type BeginMcpBroadcastSetupTransferJSONRequestBody BeginMcpBroadcastSetupTransferJSONBody
+
 // GetMcpBroadcastChannelJSONRequestBody defines body for GetMcpBroadcastChannel for application/json ContentType.
 type GetMcpBroadcastChannelJSONRequestBody GetMcpBroadcastChannelJSONBody
+
+// CommitMcpDefaultSceneJSONRequestBody defines body for CommitMcpDefaultScene for application/json ContentType.
+type CommitMcpDefaultSceneJSONRequestBody CommitMcpDefaultSceneJSONBody
+
+// CommitMcpBroadcastSetupTransferJSONRequestBody defines body for CommitMcpBroadcastSetupTransfer for application/json ContentType.
+type CommitMcpBroadcastSetupTransferJSONRequestBody CommitMcpBroadcastSetupTransferJSONBody
+
+// CommitMcpBroadcastSetupWriteJSONRequestBody defines body for CommitMcpBroadcastSetupWrite for application/json ContentType.
+type CommitMcpBroadcastSetupWriteJSONRequestBody CommitMcpBroadcastSetupWriteJSONBody
 
 // CreateMcpBroadcastSetupJSONRequestBody defines body for CreateMcpBroadcastSetup for application/json ContentType.
 type CreateMcpBroadcastSetupJSONRequestBody CreateMcpBroadcastSetupJSONBody
@@ -6256,8 +7277,17 @@ type GetMcpBroadcastEventJSONRequestBody GetMcpBroadcastEventJSONBody
 // ListMcpBroadcastEventsJSONRequestBody defines body for ListMcpBroadcastEvents for application/json ContentType.
 type ListMcpBroadcastEventsJSONRequestBody ListMcpBroadcastEventsJSONBody
 
+// GetMcpDefaultSceneStatusJSONRequestBody defines body for GetMcpDefaultSceneStatus for application/json ContentType.
+type GetMcpDefaultSceneStatusJSONRequestBody GetMcpDefaultSceneStatusJSONBody
+
 // GetMcpBroadcastSetupJSONRequestBody defines body for GetMcpBroadcastSetup for application/json ContentType.
 type GetMcpBroadcastSetupJSONRequestBody GetMcpBroadcastSetupJSONBody
+
+// GetMcpBroadcastSetupWriteStatusJSONRequestBody defines body for GetMcpBroadcastSetupWriteStatus for application/json ContentType.
+type GetMcpBroadcastSetupWriteStatusJSONRequestBody GetMcpBroadcastSetupWriteStatusJSONBody
+
+// InspectMcpBroadcastSetupTransferJSONRequestBody defines body for InspectMcpBroadcastSetupTransfer for application/json ContentType.
+type InspectMcpBroadcastSetupTransferJSONRequestBody InspectMcpBroadcastSetupTransferJSONBody
 
 // ListMcpBroadcastSetupsJSONRequestBody defines body for ListMcpBroadcastSetups for application/json ContentType.
 type ListMcpBroadcastSetupsJSONRequestBody ListMcpBroadcastSetupsJSONBody
@@ -6270,6 +7300,12 @@ type GetMcpBroadcastOperationJSONRequestBody GetMcpBroadcastOperationJSONBody
 
 // GetMcpBroadcastPreflightJSONRequestBody defines body for GetMcpBroadcastPreflight for application/json ContentType.
 type GetMcpBroadcastPreflightJSONRequestBody GetMcpBroadcastPreflightJSONBody
+
+// PrepareMcpDefaultSceneJSONRequestBody defines body for PrepareMcpDefaultScene for application/json ContentType.
+type PrepareMcpDefaultSceneJSONRequestBody PrepareMcpDefaultSceneJSONBody
+
+// PrepareMcpBroadcastSetupWriteJSONRequestBody defines body for PrepareMcpBroadcastSetupWrite for application/json ContentType.
+type PrepareMcpBroadcastSetupWriteJSONRequestBody PrepareMcpBroadcastSetupWriteJSONBody
 
 // ListMcpBroadcastProfilesJSONRequestBody defines body for ListMcpBroadcastProfiles for application/json ContentType.
 type ListMcpBroadcastProfilesJSONRequestBody ListMcpBroadcastProfilesJSONBody
