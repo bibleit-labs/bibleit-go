@@ -195,7 +195,12 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 		return uncertain(err)
 	}
 	defer res.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(res.Body, 8193))
+	limit := 8192
+	if op == "get_setup_scenes" {
+		// JSON escaping can expand each of the 32 bounded scene names.
+		limit = 64 << 10
+	}
+	body, err := io.ReadAll(io.LimitReader(res.Body, int64(limit+1)))
 	if err != nil {
 		return uncertain(err)
 	}
@@ -213,7 +218,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 		return e
 	}
 	var fields map[string]json.RawMessage
-	if len(body) > 8192 || json.Unmarshal(body, &fields) != nil {
+	if len(body) > limit || json.Unmarshal(body, &fields) != nil {
 		return uncertain(errTransferResponse)
 	}
 	for _, k := range required {
