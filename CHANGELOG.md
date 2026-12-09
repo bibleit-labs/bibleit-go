@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.0 — 2026-12-09
+
+- Add typed workspace Setup duplication with signed prepare, commit and status calls. Recover an uncertain commit by replaying the original ticket and exact copy name.
+
 ## v0.8.0 — 2026-12-09
 
 - Add `StudioTransferClient.GetStudioSetupScenes` to read the saved default, revision and ordered scene choices with workspace read consent.
