@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.0 — 2026-12-09
+
+- Add `StudioTransferClient.GetStudioSetupScenes` to read the saved default, revision and ordered scene choices with workspace read consent.
+
 ## v0.7.0 — 2026-12-08
 
 - Add signed Studio default-scene prepare, status and commit methods with explicit replay. Recognize workspace edit consent in response models.
