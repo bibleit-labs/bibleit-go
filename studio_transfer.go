@@ -149,7 +149,7 @@ func (c *StudioTransferClient) commitStudio(ctx context.Context, op string, inpu
 	if err != nil {
 		return StudioTransferReceipt{}, err
 	}
-	valid := r.Terminal && ((r.ResultState == "applied" && r.Applied && studioID.MatchString(r.ID) && (op == "commit_setup_transfer" && r.Revision == 1 || op == "commit_default_scene" && r.Revision >= 2 && int64(r.Revision) < 1<<53)) ||
+	valid := r.Terminal && ((r.ResultState == "applied" && r.Applied && studioID.MatchString(r.ID) && ((op == "commit_setup_transfer" || op == "commit_setup_duplicate") && r.Revision == 1 || op == "commit_default_scene" && r.Revision >= 2 && int64(r.Revision) < 1<<53)) ||
 		(!r.Applied && r.ID == "" && r.Revision == 0 && (r.ResultState == "rejected" || (r.Replayed && r.ResultState == "rejected_receipt_expired"))) ||
 		(r.ResultState == "applied_receipt_expired" && r.Replayed && r.Applied && r.ID == "" && r.Revision == 0))
 	if !valid {
@@ -185,7 +185,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	uncertain := func(err error) error {
-		if op == "commit_setup_transfer" || op == "commit_default_scene" {
+		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" {
 			return errors.Join(ErrStudioCommitUnknown, err)
 		}
 		return err

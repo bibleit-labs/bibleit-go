@@ -3332,6 +3332,81 @@ func (e CommitMcpDefaultScene503JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for CommitMcpSetupDuplicate200JSONResponseBodyResultState.
+const (
+	CommitMcpSetupDuplicate200JSONResponseBodyResultStateApplied                CommitMcpSetupDuplicate200JSONResponseBodyResultState = "applied"
+	CommitMcpSetupDuplicate200JSONResponseBodyResultStateAppliedReceiptExpired  CommitMcpSetupDuplicate200JSONResponseBodyResultState = "applied_receipt_expired"
+	CommitMcpSetupDuplicate200JSONResponseBodyResultStateRejected               CommitMcpSetupDuplicate200JSONResponseBodyResultState = "rejected"
+	CommitMcpSetupDuplicate200JSONResponseBodyResultStateRejectedReceiptExpired CommitMcpSetupDuplicate200JSONResponseBodyResultState = "rejected_receipt_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDuplicate200JSONResponseBodyResultState enum.
+func (e CommitMcpSetupDuplicate200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case CommitMcpSetupDuplicate200JSONResponseBodyResultStateApplied:
+		return true
+	case CommitMcpSetupDuplicate200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case CommitMcpSetupDuplicate200JSONResponseBodyResultStateRejected:
+		return true
+	case CommitMcpSetupDuplicate200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpSetupDuplicate409JSONResponseBodyError.
+const (
+	CommitMcpSetupDuplicate409JSONResponseBodyErrorRequestMismatch      CommitMcpSetupDuplicate409JSONResponseBodyError = "request_mismatch"
+	CommitMcpSetupDuplicate409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpSetupDuplicate409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDuplicate409JSONResponseBodyError enum.
+func (e CommitMcpSetupDuplicate409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpSetupDuplicate409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpSetupDuplicate409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpSetupDuplicate410JSONResponseBodyError.
+const (
+	CommitMcpSetupDuplicate410JSONResponseBodyErrorRequestExpired CommitMcpSetupDuplicate410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDuplicate410JSONResponseBodyError enum.
+func (e CommitMcpSetupDuplicate410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpSetupDuplicate410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpSetupDuplicate503JSONResponseBodyError.
+const (
+	CommitMcpSetupDuplicate503JSONResponseBodyErrorOutcomeUnknown         CommitMcpSetupDuplicate503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpSetupDuplicate503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpSetupDuplicate503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDuplicate503JSONResponseBodyError enum.
+func (e CommitMcpSetupDuplicate503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpSetupDuplicate503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpSetupDuplicate503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState.
 const (
 	CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultStateApplied                CommitMcpBroadcastSetupTransfer200JSONResponseBodyResultState = "applied"
@@ -3554,6 +3629,51 @@ func (e GetMcpDefaultSceneStatus409JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for GetMcpSetupDuplicateStatus200JSONResponseBodyResultState.
+const (
+	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateApplied                GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "applied"
+	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateAppliedReceiptExpired  GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "applied_receipt_expired"
+	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateNotSeen                GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "not_seen"
+	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateRejected               GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "rejected"
+	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateRejectedReceiptExpired GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "rejected_receipt_expired"
+	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateRequestExpired         GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpSetupDuplicateStatus200JSONResponseBodyResultState enum.
+func (e GetMcpSetupDuplicateStatus200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateApplied:
+		return true
+	case GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateNotSeen:
+		return true
+	case GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateRejected:
+		return true
+	case GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	case GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpSetupDuplicateStatus409JSONResponseBodyError.
+const (
+	GetMcpSetupDuplicateStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpSetupDuplicateStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpSetupDuplicateStatus409JSONResponseBodyError enum.
+func (e GetMcpSetupDuplicateStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpSetupDuplicateStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState.
 const (
 	GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultStateApplied                GetMcpBroadcastSetupWriteStatus200JSONResponseBodyResultState = "applied"
@@ -3698,6 +3818,36 @@ const (
 func (e PrepareMcpDefaultScene412JSONResponseBodyError) Valid() bool {
 	switch e {
 	case PrepareMcpDefaultScene412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpSetupDuplicate409JSONResponseBodyError.
+const (
+	PrepareMcpSetupDuplicate409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpSetupDuplicate409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpSetupDuplicate409JSONResponseBodyError enum.
+func (e PrepareMcpSetupDuplicate409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpSetupDuplicate409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpSetupDuplicate412JSONResponseBodyError.
+const (
+	PrepareMcpSetupDuplicate412JSONResponseBodyErrorStaleRevision PrepareMcpSetupDuplicate412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpSetupDuplicate412JSONResponseBodyError enum.
+func (e PrepareMcpSetupDuplicate412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpSetupDuplicate412JSONResponseBodyErrorStaleRevision:
 		return true
 	default:
 		return false
@@ -6526,6 +6676,51 @@ type CommitMcpDefaultScene503JSONResponseBody struct {
 	Error CommitMcpDefaultScene503JSONResponseBodyError `json:"error"`
 }
 
+// CommitMcpSetupDuplicateJSONBody defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicateJSONBody struct {
+	// Name Copy name, at most 160 UTF-8 bytes.
+	Name           string `json:"name"`
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// CommitMcpSetupDuplicate200JSONResponseBodyResultState defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate200JSONResponseBodyResultState string
+
+// CommitMcpSetupDuplicate200JSONResponseBody defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate200JSONResponseBody struct {
+	Applied     bool                                                  `json:"applied"`
+	ID          *string                                               `json:"id,omitempty"`
+	Replayed    bool                                                  `json:"replayed"`
+	ResultState CommitMcpSetupDuplicate200JSONResponseBodyResultState `json:"result_state"`
+	Revision    *int64                                                `json:"revision,omitempty"`
+	Terminal    bool                                                  `json:"terminal"`
+}
+
+// CommitMcpSetupDuplicate409JSONResponseBodyError defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate409JSONResponseBodyError string
+
+// CommitMcpSetupDuplicate409JSONResponseBody defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate409JSONResponseBody struct {
+	Error CommitMcpSetupDuplicate409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpSetupDuplicate410JSONResponseBodyError defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate410JSONResponseBodyError string
+
+// CommitMcpSetupDuplicate410JSONResponseBody defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate410JSONResponseBody struct {
+	Error CommitMcpSetupDuplicate410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpSetupDuplicate503JSONResponseBodyError defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate503JSONResponseBodyError string
+
+// CommitMcpSetupDuplicate503JSONResponseBody defines parameters for CommitMcpSetupDuplicate.
+type CommitMcpSetupDuplicate503JSONResponseBody struct {
+	Error CommitMcpSetupDuplicate503JSONResponseBodyError `json:"error"`
+}
+
 // CommitMcpBroadcastSetupTransferJSONBody defines parameters for CommitMcpBroadcastSetupTransfer.
 type CommitMcpBroadcastSetupTransferJSONBody struct {
 	OrganizationID string `json:"organization_id"`
@@ -6674,6 +6869,30 @@ type GetMcpBroadcastSetupJSONBody struct {
 	SetupID        string `json:"setup_id"`
 }
 
+// GetMcpSetupDuplicateStatusJSONBody defines parameters for GetMcpSetupDuplicateStatus.
+type GetMcpSetupDuplicateStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpSetupDuplicateStatus200JSONResponseBodyResultState defines parameters for GetMcpSetupDuplicateStatus.
+type GetMcpSetupDuplicateStatus200JSONResponseBodyResultState string
+
+// GetMcpSetupDuplicateStatus200JSONResponseBody defines parameters for GetMcpSetupDuplicateStatus.
+type GetMcpSetupDuplicateStatus200JSONResponseBody struct {
+	Applied     bool                                                     `json:"applied"`
+	ResultState GetMcpSetupDuplicateStatus200JSONResponseBodyResultState `json:"result_state"`
+	Terminal    bool                                                     `json:"terminal"`
+}
+
+// GetMcpSetupDuplicateStatus409JSONResponseBodyError defines parameters for GetMcpSetupDuplicateStatus.
+type GetMcpSetupDuplicateStatus409JSONResponseBodyError string
+
+// GetMcpSetupDuplicateStatus409JSONResponseBody defines parameters for GetMcpSetupDuplicateStatus.
+type GetMcpSetupDuplicateStatus409JSONResponseBody struct {
+	Error GetMcpSetupDuplicateStatus409JSONResponseBodyError `json:"error"`
+}
+
 // GetMcpBroadcastSetupScenesJSONBody defines parameters for GetMcpBroadcastSetupScenes.
 type GetMcpBroadcastSetupScenesJSONBody struct {
 	OrganizationID string `json:"organization_id"`
@@ -6796,6 +7015,39 @@ type PrepareMcpDefaultScene412JSONResponseBodyError string
 // PrepareMcpDefaultScene412JSONResponseBody defines parameters for PrepareMcpDefaultScene.
 type PrepareMcpDefaultScene412JSONResponseBody struct {
 	Error PrepareMcpDefaultScene412JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpSetupDuplicateJSONBody defines parameters for PrepareMcpSetupDuplicate.
+type PrepareMcpSetupDuplicateJSONBody struct {
+	ExpectedRevision int64 `json:"expected_revision"`
+
+	// Name Copy name, at most 160 UTF-8 bytes.
+	Name           string `json:"name"`
+	OrganizationID string `json:"organization_id"`
+	SetupID        string `json:"setup_id"`
+}
+
+// PrepareMcpSetupDuplicate200JSONResponseBody defines parameters for PrepareMcpSetupDuplicate.
+type PrepareMcpSetupDuplicate200JSONResponseBody struct {
+	// ExpiresAt Unix time in seconds
+	ExpiresAt int64  `json:"expires_at"`
+	RequestID string `json:"request_id"`
+}
+
+// PrepareMcpSetupDuplicate409JSONResponseBodyError defines parameters for PrepareMcpSetupDuplicate.
+type PrepareMcpSetupDuplicate409JSONResponseBodyError string
+
+// PrepareMcpSetupDuplicate409JSONResponseBody defines parameters for PrepareMcpSetupDuplicate.
+type PrepareMcpSetupDuplicate409JSONResponseBody struct {
+	Error PrepareMcpSetupDuplicate409JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpSetupDuplicate412JSONResponseBodyError defines parameters for PrepareMcpSetupDuplicate.
+type PrepareMcpSetupDuplicate412JSONResponseBodyError string
+
+// PrepareMcpSetupDuplicate412JSONResponseBody defines parameters for PrepareMcpSetupDuplicate.
+type PrepareMcpSetupDuplicate412JSONResponseBody struct {
+	Error PrepareMcpSetupDuplicate412JSONResponseBodyError `json:"error"`
 }
 
 // PrepareMcpBroadcastSetupWriteJSONBody defines parameters for PrepareMcpBroadcastSetupWrite.
@@ -7284,6 +7536,9 @@ type GetMcpBroadcastChannelJSONRequestBody GetMcpBroadcastChannelJSONBody
 // CommitMcpDefaultSceneJSONRequestBody defines body for CommitMcpDefaultScene for application/json ContentType.
 type CommitMcpDefaultSceneJSONRequestBody CommitMcpDefaultSceneJSONBody
 
+// CommitMcpSetupDuplicateJSONRequestBody defines body for CommitMcpSetupDuplicate for application/json ContentType.
+type CommitMcpSetupDuplicateJSONRequestBody CommitMcpSetupDuplicateJSONBody
+
 // CommitMcpBroadcastSetupTransferJSONRequestBody defines body for CommitMcpBroadcastSetupTransfer for application/json ContentType.
 type CommitMcpBroadcastSetupTransferJSONRequestBody CommitMcpBroadcastSetupTransferJSONBody
 
@@ -7304,6 +7559,9 @@ type GetMcpDefaultSceneStatusJSONRequestBody GetMcpDefaultSceneStatusJSONBody
 
 // GetMcpBroadcastSetupJSONRequestBody defines body for GetMcpBroadcastSetup for application/json ContentType.
 type GetMcpBroadcastSetupJSONRequestBody GetMcpBroadcastSetupJSONBody
+
+// GetMcpSetupDuplicateStatusJSONRequestBody defines body for GetMcpSetupDuplicateStatus for application/json ContentType.
+type GetMcpSetupDuplicateStatusJSONRequestBody GetMcpSetupDuplicateStatusJSONBody
 
 // GetMcpBroadcastSetupScenesJSONRequestBody defines body for GetMcpBroadcastSetupScenes for application/json ContentType.
 type GetMcpBroadcastSetupScenesJSONRequestBody GetMcpBroadcastSetupScenesJSONBody
@@ -7328,6 +7586,9 @@ type GetMcpBroadcastPreflightJSONRequestBody GetMcpBroadcastPreflightJSONBody
 
 // PrepareMcpDefaultSceneJSONRequestBody defines body for PrepareMcpDefaultScene for application/json ContentType.
 type PrepareMcpDefaultSceneJSONRequestBody PrepareMcpDefaultSceneJSONBody
+
+// PrepareMcpSetupDuplicateJSONRequestBody defines body for PrepareMcpSetupDuplicate for application/json ContentType.
+type PrepareMcpSetupDuplicateJSONRequestBody PrepareMcpSetupDuplicateJSONBody
 
 // PrepareMcpBroadcastSetupWriteJSONRequestBody defines body for PrepareMcpBroadcastSetupWrite for application/json ContentType.
 type PrepareMcpBroadcastSetupWriteJSONRequestBody PrepareMcpBroadcastSetupWriteJSONBody
