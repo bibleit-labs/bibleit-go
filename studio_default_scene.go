@@ -26,13 +26,8 @@ func (c *StudioTransferClient) PrepareStudioDefaultScene(ctx context.Context, ed
 	if !studioID.MatchString(edit.OrganizationID) || !studioID.MatchString(edit.SetupID) || !sceneID.MatchString(edit.SceneID) || edit.ExpectedRevision < 1 || edit.ExpectedRevision > (1<<53)-2 {
 		return p, errTransferInput
 	}
-	if err := c.transferCall(ctx, "prepare_default_scene", edit, &p, "request_id", "expires_at"); err != nil {
-		return StudioDefaultSceneIntent{}, err
-	}
-	if !studioTicket.MatchString(p.RequestID) || p.ExpiresAt <= 0 || p.ExpiresAt > (1<<53)-1 {
-		return StudioDefaultSceneIntent{}, errTransferResponse
-	}
-	return p, nil
+	returned, err := c.prepareTargetWrite(ctx, "prepare_default_scene", edit)
+	return StudioDefaultSceneIntent(returned), err
 }
 
 // CommitStudioDefaultScene attempts the same signed edit once. After a lost reply,

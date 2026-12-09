@@ -129,3 +129,9 @@ Use `StudioTransferClient.GetStudioSetupScenes(ctx, workspaceID, setupID)` with 
 workspace-bound MCP token. It reads the saved revision, default scene ID and
 ordered scene choices. Disabled scenes remain visible. The call requires
 `identity.read` and `broadcast.get` and works with scene editing disabled.
+
+For signed workspace duplication, call `PrepareStudioSetupDuplicate` with the
+source Setup ID, observed revision and exact copy name. Retain the returned
+request ID and use it with `CommitStudioSetupDuplicate`. If the commit response
+is lost, call `StudioSetupDuplicateStatus`, then replay the same ticket and
+name to recover the copy ID. These calls use workspace read and draft-create consent.
