@@ -5160,6 +5160,22 @@ type McpBroadcastSetupRenameResult struct {
 // McpBroadcastSetupRenameResultStatus defines model for McpBroadcastSetupRenameResult.Status.
 type McpBroadcastSetupRenameResultStatus string
 
+// McpBroadcastSetupScenes defines model for McpBroadcastSetupScenes.
+type McpBroadcastSetupScenes struct {
+	DefaultSceneID string                           `json:"default_scene_id"`
+	ID             string                           `json:"id"`
+	OrganizationID string                           `json:"organization_id"`
+	Revision       int64                            `json:"revision"`
+	Scenes         []McpBroadcastSetupScenes_Scenes `json:"scenes"`
+}
+
+// McpBroadcastSetupScenes_Scenes defines model for McpBroadcastSetupScenes.Scenes.
+type McpBroadcastSetupScenes_Scenes struct {
+	Enabled bool   `json:"enabled"`
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+}
+
 // McpBroadcastSetupSummary defines model for McpBroadcastSetupSummary.
 type McpBroadcastSetupSummary struct {
 	DocumentBytes  int64  `json:"document_bytes"`
@@ -6658,6 +6674,12 @@ type GetMcpBroadcastSetupJSONBody struct {
 	SetupID        string `json:"setup_id"`
 }
 
+// GetMcpBroadcastSetupScenesJSONBody defines parameters for GetMcpBroadcastSetupScenes.
+type GetMcpBroadcastSetupScenesJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	SetupID        string `json:"setup_id"`
+}
+
 // GetMcpBroadcastSetupWriteStatusJSONBody defines parameters for GetMcpBroadcastSetupWriteStatus.
 type GetMcpBroadcastSetupWriteStatusJSONBody struct {
 	OrganizationID string `json:"organization_id"`
@@ -7282,6 +7304,9 @@ type GetMcpDefaultSceneStatusJSONRequestBody GetMcpDefaultSceneStatusJSONBody
 
 // GetMcpBroadcastSetupJSONRequestBody defines body for GetMcpBroadcastSetup for application/json ContentType.
 type GetMcpBroadcastSetupJSONRequestBody GetMcpBroadcastSetupJSONBody
+
+// GetMcpBroadcastSetupScenesJSONRequestBody defines body for GetMcpBroadcastSetupScenes for application/json ContentType.
+type GetMcpBroadcastSetupScenesJSONRequestBody GetMcpBroadcastSetupScenesJSONBody
 
 // GetMcpBroadcastSetupWriteStatusJSONRequestBody defines body for GetMcpBroadcastSetupWriteStatus for application/json ContentType.
 type GetMcpBroadcastSetupWriteStatusJSONRequestBody GetMcpBroadcastSetupWriteStatusJSONBody

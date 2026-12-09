@@ -124,3 +124,8 @@ metadata, lifecycle outcome and browser requirements match the SSH surface.
 nil when decoding JSON `null`, rather than becoming an apparently valid empty
 channel. `RequestBroadcastTakeover` returns the server's `browser_required`
 problem after authorization; it does not start browser capture.
+
+Use `StudioTransferClient.GetStudioSetupScenes(ctx, workspaceID, setupID)` with a
+workspace-bound MCP token. It reads the saved revision, default scene ID and
+ordered scene choices. Disabled scenes remain visible. The call requires
+`identity.read` and `broadcast.get` and works with scene editing disabled.
