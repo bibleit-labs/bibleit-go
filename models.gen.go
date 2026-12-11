@@ -1741,6 +1741,7 @@ const (
 	McpOAuthScopeBroadcastGet               McpOAuthScope = "broadcast.get"
 	McpOAuthScopeBroadcastSetupCreate       McpOAuthScope = "broadcast.setup.create"
 	McpOAuthScopeBroadcastSetupDefaultScene McpOAuthScope = "broadcast.setup.default_scene"
+	McpOAuthScopeBroadcastSetupDelete       McpOAuthScope = "broadcast.setup.delete"
 	McpOAuthScopeBroadcastSetupRename       McpOAuthScope = "broadcast.setup.rename"
 	McpOAuthScopeBroadcastSetupSave         McpOAuthScope = "broadcast.setup.save"
 	McpOAuthScopeIdentityRead               McpOAuthScope = "identity.read"
@@ -1764,6 +1765,8 @@ func (e McpOAuthScope) Valid() bool {
 	case McpOAuthScopeBroadcastSetupCreate:
 		return true
 	case McpOAuthScopeBroadcastSetupDefaultScene:
+		return true
+	case McpOAuthScopeBroadcastSetupDelete:
 		return true
 	case McpOAuthScopeBroadcastSetupRename:
 		return true
@@ -1801,6 +1804,7 @@ const (
 	McpWorkspaceScopesBroadcastGet               McpWorkspaceScopes = "broadcast.get"
 	McpWorkspaceScopesBroadcastSetupCreate       McpWorkspaceScopes = "broadcast.setup.create"
 	McpWorkspaceScopesBroadcastSetupDefaultScene McpWorkspaceScopes = "broadcast.setup.default_scene"
+	McpWorkspaceScopesBroadcastSetupDelete       McpWorkspaceScopes = "broadcast.setup.delete"
 	McpWorkspaceScopesBroadcastSetupRename       McpWorkspaceScopes = "broadcast.setup.rename"
 	McpWorkspaceScopesBroadcastSetupSave         McpWorkspaceScopes = "broadcast.setup.save"
 )
@@ -1813,6 +1817,8 @@ func (e McpWorkspaceScopes) Valid() bool {
 	case McpWorkspaceScopesBroadcastSetupCreate:
 		return true
 	case McpWorkspaceScopesBroadcastSetupDefaultScene:
+		return true
+	case McpWorkspaceScopesBroadcastSetupDelete:
 		return true
 	case McpWorkspaceScopesBroadcastSetupRename:
 		return true
@@ -1876,6 +1882,7 @@ const (
 	McpWorkspacePermissionScopesBroadcastGet               McpWorkspacePermissionScopes = "broadcast.get"
 	McpWorkspacePermissionScopesBroadcastSetupCreate       McpWorkspacePermissionScopes = "broadcast.setup.create"
 	McpWorkspacePermissionScopesBroadcastSetupDefaultScene McpWorkspacePermissionScopes = "broadcast.setup.default_scene"
+	McpWorkspacePermissionScopesBroadcastSetupDelete       McpWorkspacePermissionScopes = "broadcast.setup.delete"
 	McpWorkspacePermissionScopesBroadcastSetupRename       McpWorkspacePermissionScopes = "broadcast.setup.rename"
 	McpWorkspacePermissionScopesBroadcastSetupSave         McpWorkspacePermissionScopes = "broadcast.setup.save"
 )
@@ -1888,6 +1895,8 @@ func (e McpWorkspacePermissionScopes) Valid() bool {
 	case McpWorkspacePermissionScopesBroadcastSetupCreate:
 		return true
 	case McpWorkspacePermissionScopesBroadcastSetupDefaultScene:
+		return true
+	case McpWorkspacePermissionScopesBroadcastSetupDelete:
 		return true
 	case McpWorkspacePermissionScopesBroadcastSetupRename:
 		return true
@@ -1990,6 +1999,7 @@ const (
 	OAuthGrantedScopeBroadcastGet               OAuthGrantedScope = "broadcast.get"
 	OAuthGrantedScopeBroadcastSetupCreate       OAuthGrantedScope = "broadcast.setup.create"
 	OAuthGrantedScopeBroadcastSetupDefaultScene OAuthGrantedScope = "broadcast.setup.default_scene"
+	OAuthGrantedScopeBroadcastSetupDelete       OAuthGrantedScope = "broadcast.setup.delete"
 	OAuthGrantedScopeBroadcastSetupRename       OAuthGrantedScope = "broadcast.setup.rename"
 	OAuthGrantedScopeBroadcastSetupSave         OAuthGrantedScope = "broadcast.setup.save"
 	OAuthGrantedScopeIdentityRead               OAuthGrantedScope = "identity.read"
@@ -2015,6 +2025,8 @@ func (e OAuthGrantedScope) Valid() bool {
 	case OAuthGrantedScopeBroadcastSetupCreate:
 		return true
 	case OAuthGrantedScopeBroadcastSetupDefaultScene:
+		return true
+	case OAuthGrantedScopeBroadcastSetupDelete:
 		return true
 	case OAuthGrantedScopeBroadcastSetupRename:
 		return true
@@ -3524,6 +3536,81 @@ func (e CommitMcpDefaultScene503JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for CommitMcpSetupDelete200JSONResponseBodyResultState.
+const (
+	CommitMcpSetupDelete200JSONResponseBodyResultStateAppliedReceiptExpired  CommitMcpSetupDelete200JSONResponseBodyResultState = "applied_receipt_expired"
+	CommitMcpSetupDelete200JSONResponseBodyResultStateDeleted                CommitMcpSetupDelete200JSONResponseBodyResultState = "deleted"
+	CommitMcpSetupDelete200JSONResponseBodyResultStateRejected               CommitMcpSetupDelete200JSONResponseBodyResultState = "rejected"
+	CommitMcpSetupDelete200JSONResponseBodyResultStateRejectedReceiptExpired CommitMcpSetupDelete200JSONResponseBodyResultState = "rejected_receipt_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDelete200JSONResponseBodyResultState enum.
+func (e CommitMcpSetupDelete200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case CommitMcpSetupDelete200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case CommitMcpSetupDelete200JSONResponseBodyResultStateDeleted:
+		return true
+	case CommitMcpSetupDelete200JSONResponseBodyResultStateRejected:
+		return true
+	case CommitMcpSetupDelete200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpSetupDelete409JSONResponseBodyError.
+const (
+	CommitMcpSetupDelete409JSONResponseBodyErrorRequestMismatch      CommitMcpSetupDelete409JSONResponseBodyError = "request_mismatch"
+	CommitMcpSetupDelete409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpSetupDelete409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDelete409JSONResponseBodyError enum.
+func (e CommitMcpSetupDelete409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpSetupDelete409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpSetupDelete409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpSetupDelete410JSONResponseBodyError.
+const (
+	CommitMcpSetupDelete410JSONResponseBodyErrorRequestExpired CommitMcpSetupDelete410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDelete410JSONResponseBodyError enum.
+func (e CommitMcpSetupDelete410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpSetupDelete410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpSetupDelete503JSONResponseBodyError.
+const (
+	CommitMcpSetupDelete503JSONResponseBodyErrorOutcomeUnknown         CommitMcpSetupDelete503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpSetupDelete503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpSetupDelete503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpSetupDelete503JSONResponseBodyError enum.
+func (e CommitMcpSetupDelete503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpSetupDelete503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpSetupDelete503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CommitMcpSetupDuplicate200JSONResponseBodyResultState.
 const (
 	CommitMcpSetupDuplicate200JSONResponseBodyResultStateApplied                CommitMcpSetupDuplicate200JSONResponseBodyResultState = "applied"
@@ -3905,6 +3992,51 @@ func (e GetMcpDefaultSceneStatus409JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for GetMcpSetupDeleteStatus200JSONResponseBodyResultState.
+const (
+	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateAppliedReceiptExpired  GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "applied_receipt_expired"
+	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateDeleted                GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "deleted"
+	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateNotSeen                GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "not_seen"
+	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateRejected               GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "rejected"
+	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateRejectedReceiptExpired GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "rejected_receipt_expired"
+	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateRequestExpired         GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpSetupDeleteStatus200JSONResponseBodyResultState enum.
+func (e GetMcpSetupDeleteStatus200JSONResponseBodyResultState) Valid() bool {
+	switch e {
+	case GetMcpSetupDeleteStatus200JSONResponseBodyResultStateAppliedReceiptExpired:
+		return true
+	case GetMcpSetupDeleteStatus200JSONResponseBodyResultStateDeleted:
+		return true
+	case GetMcpSetupDeleteStatus200JSONResponseBodyResultStateNotSeen:
+		return true
+	case GetMcpSetupDeleteStatus200JSONResponseBodyResultStateRejected:
+		return true
+	case GetMcpSetupDeleteStatus200JSONResponseBodyResultStateRejectedReceiptExpired:
+		return true
+	case GetMcpSetupDeleteStatus200JSONResponseBodyResultStateRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpSetupDeleteStatus409JSONResponseBodyError.
+const (
+	GetMcpSetupDeleteStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpSetupDeleteStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpSetupDeleteStatus409JSONResponseBodyError enum.
+func (e GetMcpSetupDeleteStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpSetupDeleteStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMcpSetupDuplicateStatus200JSONResponseBodyResultState.
 const (
 	GetMcpSetupDuplicateStatus200JSONResponseBodyResultStateApplied                GetMcpSetupDuplicateStatus200JSONResponseBodyResultState = "applied"
@@ -4199,6 +4331,36 @@ const (
 func (e PrepareMcpDefaultScene412JSONResponseBodyError) Valid() bool {
 	switch e {
 	case PrepareMcpDefaultScene412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpSetupDelete409JSONResponseBodyError.
+const (
+	PrepareMcpSetupDelete409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpSetupDelete409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpSetupDelete409JSONResponseBodyError enum.
+func (e PrepareMcpSetupDelete409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpSetupDelete409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpSetupDelete412JSONResponseBodyError.
+const (
+	PrepareMcpSetupDelete412JSONResponseBodyErrorStaleRevision PrepareMcpSetupDelete412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpSetupDelete412JSONResponseBodyError enum.
+func (e PrepareMcpSetupDelete412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpSetupDelete412JSONResponseBodyErrorStaleRevision:
 		return true
 	default:
 		return false
@@ -7202,6 +7364,51 @@ type CommitMcpDefaultScene503JSONResponseBody struct {
 	Error CommitMcpDefaultScene503JSONResponseBodyError `json:"error"`
 }
 
+// CommitMcpSetupDeleteJSONBody defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDeleteJSONBody struct {
+	ExpectedRevision int64  `json:"expected_revision"`
+	OrganizationID   string `json:"organization_id"`
+	RequestID        string `json:"request_id"`
+	SetupID          string `json:"setup_id"`
+}
+
+// CommitMcpSetupDelete200JSONResponseBodyResultState defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete200JSONResponseBodyResultState string
+
+// CommitMcpSetupDelete200JSONResponseBody defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete200JSONResponseBody struct {
+	Applied         bool                                               `json:"applied"`
+	DeletedRevision *int64                                             `json:"deleted_revision,omitempty"`
+	ID              *string                                            `json:"id,omitempty"`
+	Replayed        bool                                               `json:"replayed"`
+	ResultState     CommitMcpSetupDelete200JSONResponseBodyResultState `json:"result_state"`
+	Terminal        bool                                               `json:"terminal"`
+}
+
+// CommitMcpSetupDelete409JSONResponseBodyError defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete409JSONResponseBodyError string
+
+// CommitMcpSetupDelete409JSONResponseBody defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete409JSONResponseBody struct {
+	Error CommitMcpSetupDelete409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpSetupDelete410JSONResponseBodyError defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete410JSONResponseBodyError string
+
+// CommitMcpSetupDelete410JSONResponseBody defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete410JSONResponseBody struct {
+	Error CommitMcpSetupDelete410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpSetupDelete503JSONResponseBodyError defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete503JSONResponseBodyError string
+
+// CommitMcpSetupDelete503JSONResponseBody defines parameters for CommitMcpSetupDelete.
+type CommitMcpSetupDelete503JSONResponseBody struct {
+	Error CommitMcpSetupDelete503JSONResponseBodyError `json:"error"`
+}
+
 // CommitMcpSetupDuplicateJSONBody defines parameters for CommitMcpSetupDuplicate.
 type CommitMcpSetupDuplicateJSONBody struct {
 	// Name Copy name, at most 160 UTF-8 bytes.
@@ -7439,6 +7646,30 @@ type GetMcpBroadcastSetupJSONBody struct {
 	SetupID        string `json:"setup_id"`
 }
 
+// GetMcpSetupDeleteStatusJSONBody defines parameters for GetMcpSetupDeleteStatus.
+type GetMcpSetupDeleteStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpSetupDeleteStatus200JSONResponseBodyResultState defines parameters for GetMcpSetupDeleteStatus.
+type GetMcpSetupDeleteStatus200JSONResponseBodyResultState string
+
+// GetMcpSetupDeleteStatus200JSONResponseBody defines parameters for GetMcpSetupDeleteStatus.
+type GetMcpSetupDeleteStatus200JSONResponseBody struct {
+	Applied     bool                                                  `json:"applied"`
+	ResultState GetMcpSetupDeleteStatus200JSONResponseBodyResultState `json:"result_state"`
+	Terminal    bool                                                  `json:"terminal"`
+}
+
+// GetMcpSetupDeleteStatus409JSONResponseBodyError defines parameters for GetMcpSetupDeleteStatus.
+type GetMcpSetupDeleteStatus409JSONResponseBodyError string
+
+// GetMcpSetupDeleteStatus409JSONResponseBody defines parameters for GetMcpSetupDeleteStatus.
+type GetMcpSetupDeleteStatus409JSONResponseBody struct {
+	Error GetMcpSetupDeleteStatus409JSONResponseBodyError `json:"error"`
+}
+
 // GetMcpSetupDuplicateStatusJSONBody defines parameters for GetMcpSetupDuplicateStatus.
 type GetMcpSetupDuplicateStatusJSONBody struct {
 	OrganizationID string `json:"organization_id"`
@@ -7640,6 +7871,36 @@ type PrepareMcpDefaultScene412JSONResponseBodyError string
 // PrepareMcpDefaultScene412JSONResponseBody defines parameters for PrepareMcpDefaultScene.
 type PrepareMcpDefaultScene412JSONResponseBody struct {
 	Error PrepareMcpDefaultScene412JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpSetupDeleteJSONBody defines parameters for PrepareMcpSetupDelete.
+type PrepareMcpSetupDeleteJSONBody struct {
+	ExpectedRevision int64  `json:"expected_revision"`
+	OrganizationID   string `json:"organization_id"`
+	SetupID          string `json:"setup_id"`
+}
+
+// PrepareMcpSetupDelete200JSONResponseBody defines parameters for PrepareMcpSetupDelete.
+type PrepareMcpSetupDelete200JSONResponseBody struct {
+	// ExpiresAt Unix time in seconds
+	ExpiresAt int64  `json:"expires_at"`
+	RequestID string `json:"request_id"`
+}
+
+// PrepareMcpSetupDelete409JSONResponseBodyError defines parameters for PrepareMcpSetupDelete.
+type PrepareMcpSetupDelete409JSONResponseBodyError string
+
+// PrepareMcpSetupDelete409JSONResponseBody defines parameters for PrepareMcpSetupDelete.
+type PrepareMcpSetupDelete409JSONResponseBody struct {
+	Error PrepareMcpSetupDelete409JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpSetupDelete412JSONResponseBodyError defines parameters for PrepareMcpSetupDelete.
+type PrepareMcpSetupDelete412JSONResponseBodyError string
+
+// PrepareMcpSetupDelete412JSONResponseBody defines parameters for PrepareMcpSetupDelete.
+type PrepareMcpSetupDelete412JSONResponseBody struct {
+	Error PrepareMcpSetupDelete412JSONResponseBodyError `json:"error"`
 }
 
 // PrepareMcpBroadcastSetupDownloadJSONBody defines parameters for PrepareMcpBroadcastSetupDownload.
@@ -8215,6 +8476,9 @@ type GetMcpBroadcastChannelJSONRequestBody GetMcpBroadcastChannelJSONBody
 // CommitMcpDefaultSceneJSONRequestBody defines body for CommitMcpDefaultScene for application/json ContentType.
 type CommitMcpDefaultSceneJSONRequestBody CommitMcpDefaultSceneJSONBody
 
+// CommitMcpSetupDeleteJSONRequestBody defines body for CommitMcpSetupDelete for application/json ContentType.
+type CommitMcpSetupDeleteJSONRequestBody CommitMcpSetupDeleteJSONBody
+
 // CommitMcpSetupDuplicateJSONRequestBody defines body for CommitMcpSetupDuplicate for application/json ContentType.
 type CommitMcpSetupDuplicateJSONRequestBody CommitMcpSetupDuplicateJSONBody
 
@@ -8241,6 +8505,9 @@ type GetMcpDefaultSceneStatusJSONRequestBody GetMcpDefaultSceneStatusJSONBody
 
 // GetMcpBroadcastSetupJSONRequestBody defines body for GetMcpBroadcastSetup for application/json ContentType.
 type GetMcpBroadcastSetupJSONRequestBody GetMcpBroadcastSetupJSONBody
+
+// GetMcpSetupDeleteStatusJSONRequestBody defines body for GetMcpSetupDeleteStatus for application/json ContentType.
+type GetMcpSetupDeleteStatusJSONRequestBody GetMcpSetupDeleteStatusJSONBody
 
 // GetMcpSetupDuplicateStatusJSONRequestBody defines body for GetMcpSetupDuplicateStatus for application/json ContentType.
 type GetMcpSetupDuplicateStatusJSONRequestBody GetMcpSetupDuplicateStatusJSONBody
@@ -8274,6 +8541,9 @@ type GetMcpBroadcastPreflightJSONRequestBody GetMcpBroadcastPreflightJSONBody
 
 // PrepareMcpDefaultSceneJSONRequestBody defines body for PrepareMcpDefaultScene for application/json ContentType.
 type PrepareMcpDefaultSceneJSONRequestBody PrepareMcpDefaultSceneJSONBody
+
+// PrepareMcpSetupDeleteJSONRequestBody defines body for PrepareMcpSetupDelete for application/json ContentType.
+type PrepareMcpSetupDeleteJSONRequestBody PrepareMcpSetupDeleteJSONBody
 
 // PrepareMcpBroadcastSetupDownloadJSONRequestBody defines body for PrepareMcpBroadcastSetupDownload for application/json ContentType.
 type PrepareMcpBroadcastSetupDownloadJSONRequestBody PrepareMcpBroadcastSetupDownloadJSONBody

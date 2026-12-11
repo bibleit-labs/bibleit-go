@@ -14989,6 +14989,481 @@
           }
         }
       }
+    },
+    "/oauth/mcp/broadcast/prepare_setup_delete": {
+      "post": {
+        "operationId": "prepareMcpSetupDelete",
+        "summary": "Prepare a signed Setup deletion",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.setup.delete"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.setup.delete"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Prepare a signed Setup deletion. Requires `identity.read`, `broadcast.get` and `broadcast.setup.delete`, fresh workspace delete consent and current Studio delete permission. Commit must repeat the confirmed Setup ID and expected revision. Reconcile and replay using the original signed request.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "setup_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740990
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "setup_id",
+                  "expected_revision"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prepare a signed Setup deletion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]+$",
+                      "minLength": 1,
+                      "maxLength": 768
+                    },
+                    "expires_at": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Unix time in seconds"
+                    }
+                  },
+                  "required": [
+                    "request_id",
+                    "expires_at"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The recovery epoch has changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "The observed draft revision is stale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "const": "stale_revision"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/commit_setup_delete": {
+      "post": {
+        "operationId": "commitMcpSetupDelete",
+        "summary": "Commit or replay a signed Setup deletion",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.setup.delete"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.setup.delete"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Commit or replay a signed Setup deletion. Requires `identity.read`, `broadcast.get` and `broadcast.setup.delete`, fresh workspace delete consent and current Studio delete permission. Commit must repeat the confirmed Setup ID and expected revision. Reconcile and replay using the original signed request.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "minLength": 1,
+                    "maxLength": 768
+                  },
+                  "setup_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740990
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "request_id",
+                  "setup_id",
+                  "expected_revision"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Commit or replay a signed Setup deletion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "result_state": {
+                      "type": "string",
+                      "enum": [
+                        "deleted",
+                        "rejected",
+                        "applied_receipt_expired",
+                        "rejected_receipt_expired"
+                      ]
+                    },
+                    "applied": {
+                      "type": "boolean"
+                    },
+                    "terminal": {
+                      "type": "boolean"
+                    },
+                    "replayed": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "deleted_revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "result_state",
+                    "applied",
+                    "terminal",
+                    "replayed"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Payload mismatch or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The unused ticket expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "request_expired"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/get_setup_delete_status": {
+      "post": {
+        "operationId": "getMcpSetupDeleteStatus",
+        "summary": "Read the status of the original Setup deletion intent",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.setup.delete"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.setup.delete"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Read the status of the original Setup deletion intent. Requires `identity.read`, `broadcast.get` and `broadcast.setup.delete`, fresh workspace delete consent and current Studio delete permission. Commit must repeat the confirmed Setup ID and expected revision. Reconcile and replay using the original signed request.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "minLength": 1,
+                    "maxLength": 768
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "request_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Read the status of the original Setup deletion intent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "result_state": {
+                      "type": "string",
+                      "enum": [
+                        "not_seen",
+                        "request_expired",
+                        "deleted",
+                        "rejected",
+                        "applied_receipt_expired",
+                        "rejected_receipt_expired"
+                      ]
+                    },
+                    "applied": {
+                      "type": "boolean"
+                    },
+                    "terminal": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "result_state",
+                    "applied",
+                    "terminal"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The recovery epoch has changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -19937,7 +20412,8 @@
           "broadcast.setup.create",
           "broadcast.setup.rename",
           "broadcast.setup.default_scene",
-          "broadcast.setup.save"
+          "broadcast.setup.save",
+          "broadcast.setup.delete"
         ],
         "description": "Scopes advertised by the MCP resource issuer. Preparation scopes require explicit client approval and new consent; existing grants remain unchanged. This is separate from ordinary REST authorization scopes."
       },
@@ -19961,7 +20437,8 @@
           "broadcast.setup.create",
           "broadcast.setup.rename",
           "broadcast.setup.default_scene",
-          "broadcast.setup.save"
+          "broadcast.setup.save",
+          "broadcast.setup.delete"
         ],
         "description": "Response-only scope vocabulary for an owner inspecting existing REST or MCP grants. Does not allow MCP-only scopes in ordinary REST authorization requests."
       },
@@ -21485,11 +21962,12 @@
                 "broadcast.setup.create",
                 "broadcast.setup.rename",
                 "broadcast.setup.default_scene",
-                "broadcast.setup.save"
+                "broadcast.setup.save",
+                "broadcast.setup.delete"
               ]
             },
             "minItems": 1,
-            "maxItems": 5,
+            "maxItems": 6,
             "uniqueItems": true,
             "contains": {
               "const": "broadcast.get"
@@ -21525,11 +22003,12 @@
                 "broadcast.setup.create",
                 "broadcast.setup.rename",
                 "broadcast.setup.default_scene",
-                "broadcast.setup.save"
+                "broadcast.setup.save",
+                "broadcast.setup.delete"
               ]
             },
             "minItems": 1,
-            "maxItems": 5,
+            "maxItems": 6,
             "uniqueItems": true,
             "contains": {
               "const": "broadcast.get"
