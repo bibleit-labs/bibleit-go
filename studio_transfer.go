@@ -96,23 +96,23 @@ func (c *StudioTransferClient) BeginStudioTransfer(ctx context.Context, i Studio
 	if !i.valid() {
 		return StudioTransferProgress{}, errTransferInput
 	}
-	return c.transferProgress(ctx, "begin_setup_transfer", i, "")
+	return c.transferProgress(ctx, "begin_setup_transfer", i, "", 1024, 1024)
 }
 
 func (c *StudioTransferClient) InspectStudioTransfer(ctx context.Context, t StudioTransfer) (StudioTransferProgress, error) {
 	if !t.valid() {
 		return StudioTransferProgress{}, errTransferInput
 	}
-	return c.transferProgress(ctx, "inspect_setup_transfer", t, t.TransferID)
+	return c.transferProgress(ctx, "inspect_setup_transfer", t, t.TransferID, 1024, 1024)
 }
 
-func (c *StudioTransferClient) transferProgress(ctx context.Context, op string, in any, id string) (StudioTransferProgress, error) {
+func (c *StudioTransferClient) transferProgress(ctx context.Context, op string, in any, id string, maxPayload, maxChunk int) (StudioTransferProgress, error) {
 	var p StudioTransferProgress
 	err := c.transferCall(ctx, op, in, &p, "next_offset", "received_bytes", "transfer_id", "payload_bytes", "chunk_bytes", "conflict")
 	if err != nil {
 		return StudioTransferProgress{}, err
 	}
-	if !studioID.MatchString(p.TransferID) || (id != "" && id != p.TransferID) || p.PayloadBytes < 2 || p.PayloadBytes > 1024 || p.ChunkBytes < 1 || p.ChunkBytes > 1024 || p.NextOffset < 0 || p.NextOffset != p.ReceivedBytes || p.NextOffset > p.PayloadBytes {
+	if !studioID.MatchString(p.TransferID) || (id != "" && id != p.TransferID) || p.PayloadBytes < 2 || p.PayloadBytes > maxPayload || p.ChunkBytes < 1 || p.ChunkBytes > maxChunk || p.NextOffset < 0 || p.NextOffset != p.ReceivedBytes || p.NextOffset > p.PayloadBytes {
 		return StudioTransferProgress{}, errTransferResponse
 	}
 	return p, nil
@@ -120,11 +120,15 @@ func (c *StudioTransferClient) transferProgress(ctx context.Context, op string, 
 
 // AppendStudioTransfer sends exactly one chunk. Offset is measured in bytes.
 func (c *StudioTransferClient) AppendStudioTransfer(ctx context.Context, t StudioTransfer, offset int, data []byte) (StudioTransferOffset, error) {
+	return c.appendStudioChunk(ctx, "append_setup_transfer", t, offset, data, 1024, 1024)
+}
+
+func (c *StudioTransferClient) appendStudioChunk(ctx context.Context, op string, t StudioTransfer, offset int, data []byte, maxPayload, maxChunk int) (StudioTransferOffset, error) {
 	var out StudioTransferOffset
-	if !t.valid() || offset < 0 || offset >= 1024 || len(data) == 0 || len(data) > 1024-offset {
+	if !t.valid() || offset < 0 || offset >= maxPayload || len(data) == 0 || len(data) > maxChunk || len(data) > maxPayload-offset {
 		return out, errTransferInput
 	}
-	err := c.transferCall(ctx, "append_setup_transfer", studioTransferChunk{t, offset, data}, &out, "next_offset", "received_bytes")
+	err := c.transferCall(ctx, op, studioTransferChunk{t, offset, data}, &out, "next_offset", "received_bytes")
 	if err != nil {
 		return StudioTransferOffset{}, err
 	}
@@ -149,7 +153,7 @@ func (c *StudioTransferClient) commitStudio(ctx context.Context, op string, inpu
 	if err != nil {
 		return StudioTransferReceipt{}, err
 	}
-	valid := r.Terminal && ((r.ResultState == "applied" && r.Applied && studioID.MatchString(r.ID) && ((op == "commit_setup_transfer" || op == "commit_setup_duplicate") && r.Revision == 1 || op == "commit_default_scene" && r.Revision >= 2 && int64(r.Revision) < 1<<53)) ||
+	valid := r.Terminal && ((r.ResultState == "applied" && r.Applied && studioID.MatchString(r.ID) && ((op == "commit_setup_transfer" || op == "commit_setup_duplicate") && r.Revision == 1 || (op == "commit_default_scene" || op == "commit_setup_save_transfer") && r.Revision >= 2 && int64(r.Revision) < 1<<53)) ||
 		(!r.Applied && r.ID == "" && r.Revision == 0 && (r.ResultState == "rejected" || (r.Replayed && r.ResultState == "rejected_receipt_expired"))) ||
 		(r.ResultState == "applied_receipt_expired" && r.Replayed && r.Applied && r.ID == "" && r.Revision == 0))
 	if !valid {
@@ -159,11 +163,15 @@ func (c *StudioTransferClient) commitStudio(ctx context.Context, op string, inpu
 }
 
 func (c *StudioTransferClient) AbortStudioTransfer(ctx context.Context, t StudioTransfer) error {
+	return c.abortStudioTransfer(ctx, "abort_setup_transfer", t)
+}
+
+func (c *StudioTransferClient) abortStudioTransfer(ctx context.Context, op string, t StudioTransfer) error {
 	if !t.valid() {
 		return errTransferInput
 	}
 	var out studioTransferAbort
-	if err := c.transferCall(ctx, "abort_setup_transfer", t, &out, "aborted"); err != nil {
+	if err := c.transferCall(ctx, op, t, &out, "aborted"); err != nil {
 		return err
 	}
 	if !out.Aborted {
@@ -185,7 +193,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	uncertain := func(err error) error {
-		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" {
+		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" {
 			return errors.Join(ErrStudioCommitUnknown, err)
 		}
 		return err
