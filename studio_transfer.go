@@ -193,7 +193,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	uncertain := func(err error) error {
-		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" {
+		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" || op == "commit_setup_delete" {
 			return errors.Join(ErrStudioCommitUnknown, err)
 		}
 		return err
@@ -291,12 +291,16 @@ func (c *StudioTransferClient) studioStatus(ctx context.Context, op string, i St
 	if err := c.transferCall(ctx, op, i, &s, "result_state", "applied", "terminal"); err != nil {
 		return StudioWriteStatus{}, err
 	}
+	successState := "applied"
+	if op == "get_setup_delete_status" {
+		successState = "deleted"
+	}
 	switch s.ResultState {
 	case "not_seen":
 		if !s.Applied && !s.Terminal {
 			return s, nil
 		}
-	case "applied", "applied_receipt_expired":
+	case successState, "applied_receipt_expired":
 		if s.Applied && s.Terminal {
 			return s, nil
 		}
