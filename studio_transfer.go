@@ -193,7 +193,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	uncertain := func(err error) error {
-		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" || op == "commit_setup_delete" {
+		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" || op == "commit_setup_delete" || op == "commit_event_create" || op == "commit_event_attach" {
 			return errors.Join(ErrStudioCommitUnknown, err)
 		}
 		return err
@@ -241,7 +241,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	return nil
 }
 
-var studioErrorCodes = map[string]bool{"invalid_request": true, "invalid_token": true, "insufficient_scope": true, "access_denied": true, "not_found": true, "rate_limited": true, "temporarily_unavailable": true, "request_mismatch": true, "unknown_after_recovery": true, "invalid_offset": true, "incomplete_upload": true, "chunk_conflict": true, "request_expired": true, "outcome_unknown": true}
+var studioErrorCodes = map[string]bool{"invalid_request": true, "invalid_token": true, "insufficient_scope": true, "access_denied": true, "not_found": true, "rate_limited": true, "temporarily_unavailable": true, "request_mismatch": true, "unknown_after_recovery": true, "invalid_offset": true, "incomplete_upload": true, "chunk_conflict": true, "request_expired": true, "outcome_unknown": true, "event_conflict": true}
 
 type StudioPreparedIntent struct {
 	RequestID string `json:"request_id"`
