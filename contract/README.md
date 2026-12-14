@@ -198,5 +198,15 @@ create consent or add a workspace binding.
 
 Workspace scope lists require `broadcast.get` and may include
 `broadcast.setup.create`, `broadcast.setup.rename`, `broadcast.setup.default_scene`,
-`broadcast.setup.save` and `broadcast.setup.delete` independently. These response
+`broadcast.setup.save`, `broadcast.setup.delete`, `broadcast.event.create` and
+`broadcast.event.attach` independently. These response
 values describe consent for one workspace.
+
+### Studio event preparation
+
+Use the MCP-audience StudioTransferClient with PrepareStudioEventCreate or
+PrepareStudioEventAttach. Show the proposed workspace, channel and payload
+to the user before constructing a StudioEventApproval. Retain the proposal
+privately. After ErrStudioCommitUnknown, call StudioEventCreateStatus or
+StudioEventAttachStatus with the original StudioEventRef. Replay only the
+original approval. Queued and uncertain operations still need reconciliation.

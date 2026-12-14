@@ -15464,6 +15464,947 @@
           }
         }
       }
+    },
+    "/oauth/mcp/broadcast/prepare_event_create": {
+      "post": {
+        "operationId": "prepareMcpEventCreate",
+        "summary": "Prepare a signed event proposal (create)",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.event.create"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.event.create"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Requires `identity.read`, `broadcast.get` and `broadcast.event.create` for the selected workspace. No provider work is queued. Show the channel and exact payload to the user before approval. Retain the signed request ID privately.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "payload": {
+                    "$ref": "#/components/schemas/BroadcastEventInput"
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "payload"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed proposal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]+$",
+                      "minLength": 1,
+                      "maxLength": 768
+                    },
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "create"
+                    },
+                    "channel_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "payload": {
+                      "$ref": "#/components/schemas/BroadcastEventInput"
+                    },
+                    "operation_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "expires_at": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "request_id",
+                    "organization_id",
+                    "kind",
+                    "channel_id",
+                    "payload",
+                    "operation_id",
+                    "expires_at"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Proposal mismatch, event conflict or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch",
+                        "event_conflict"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/commit_event_create": {
+      "post": {
+        "operationId": "commitMcpEventCreate",
+        "summary": "Commit or replay an approved event request (create)",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.event.create"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.event.create"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Requires `identity.read`, `broadcast.get` and `broadcast.event.create` for the selected workspace. Submit only after explicit user approval of this operation, channel and payload. The first commit must arrive within five minutes. Replay the identical request after a lost response. Queued or uncertain states do not imply provider success.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "payload": {
+                    "$ref": "#/components/schemas/BroadcastEventInput"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "minLength": 1,
+                    "maxLength": 768
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "channel_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "approved": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "payload",
+                  "request_id",
+                  "operation_id",
+                  "channel_id",
+                  "approved"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current durable operation state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BroadcastOperation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Proposal mismatch, event conflict or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch",
+                        "event_conflict"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The unused ticket expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "request_expired"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/get_event_create_status": {
+      "post": {
+        "operationId": "getMcpEventCreateStatus",
+        "summary": "Check the original event operation (create)",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.event.create"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.event.create"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Requires `identity.read`, `broadcast.get` and `broadcast.event.create` for the selected workspace. Use the original signed request and OAuth grant. A missing operation does not authorize a new proposal. Reconcile uncertain outcomes with this same ID.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "minLength": 1,
+                    "maxLength": 768
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "request_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current durable operation state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BroadcastOperation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Proposal mismatch, event conflict or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch",
+                        "event_conflict"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/prepare_event_attach": {
+      "post": {
+        "operationId": "prepareMcpEventAttach",
+        "summary": "Prepare a signed event proposal (attach)",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.event.attach"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.event.attach"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Requires `identity.read`, `broadcast.get` and `broadcast.event.attach` for the selected workspace. No provider work is queued. Show the channel and exact payload to the user before approval. Retain the signed request ID privately.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "payload": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "payload"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed proposal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]+$",
+                      "minLength": 1,
+                      "maxLength": 768
+                    },
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "attach"
+                    },
+                    "channel_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "payload": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                    },
+                    "operation_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "expires_at": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "request_id",
+                    "organization_id",
+                    "kind",
+                    "channel_id",
+                    "payload",
+                    "operation_id",
+                    "expires_at"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Proposal mismatch, event conflict or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch",
+                        "event_conflict"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/commit_event_attach": {
+      "post": {
+        "operationId": "commitMcpEventAttach",
+        "summary": "Commit or replay an approved event request (attach)",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.event.attach"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.event.attach"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Requires `identity.read`, `broadcast.get` and `broadcast.event.attach` for the selected workspace. Submit only after explicit user approval of this operation, channel and payload. The first commit must arrive within five minutes. Replay the identical request after a lost response. Queued or uncertain states do not imply provider success.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "payload": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "minLength": 1,
+                    "maxLength": 768
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "channel_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "approved": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "payload",
+                  "request_id",
+                  "operation_id",
+                  "channel_id",
+                  "approved"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current durable operation state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BroadcastOperation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Proposal mismatch, event conflict or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch",
+                        "event_conflict"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The unused ticket expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "request_expired"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/mcp/broadcast/get_event_attach_status": {
+      "post": {
+        "operationId": "getMcpEventAttachStatus",
+        "summary": "Check the original event operation (attach)",
+        "tags": [
+          "OAuth"
+        ],
+        "servers": [
+          {
+            "url": "https://bibleit.app"
+          }
+        ],
+        "security": [
+          {
+            "delegatedOAuth": [
+              "identity.read",
+              "broadcast.get",
+              "broadcast.event.attach"
+            ]
+          }
+        ],
+        "x-required-scopes": [
+          "identity.read",
+          "broadcast.get",
+          "broadcast.event.attach"
+        ],
+        "x-oauth-protocol": true,
+        "x-fern-server-name": "protocol",
+        "x-fern-explorer": false,
+        "description": "Requires `identity.read`, `broadcast.get` and `broadcast.event.attach` for the selected workspace. Use the original signed request and OAuth grant. A missing operation does not authorize a new proposal. Reconcile uncertain outcomes with this same ID.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "minLength": 1,
+                    "maxLength": 768
+                  }
+                },
+                "required": [
+                  "organization_id",
+                  "request_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current durable operation state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BroadcastOperation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Closed MCP bridge error; 401 invalid_token, 403 insufficient_scope/access_denied, 404 disabled/not_found, 413 response_too_large, 429 rate_limited with Retry-After, 503 temporarily_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpBroadcastError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Proposal mismatch, event conflict or recovery epoch change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_after_recovery",
+                        "request_mismatch",
+                        "event_conflict"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable or commit outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "temporarily_unavailable",
+                        "outcome_unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -20413,7 +21354,9 @@
           "broadcast.setup.rename",
           "broadcast.setup.default_scene",
           "broadcast.setup.save",
-          "broadcast.setup.delete"
+          "broadcast.setup.delete",
+          "broadcast.event.create",
+          "broadcast.event.attach"
         ],
         "description": "Scopes advertised by the MCP resource issuer. Preparation scopes require explicit client approval and new consent; existing grants remain unchanged. This is separate from ordinary REST authorization scopes."
       },
@@ -20438,7 +21381,9 @@
           "broadcast.setup.rename",
           "broadcast.setup.default_scene",
           "broadcast.setup.save",
-          "broadcast.setup.delete"
+          "broadcast.setup.delete",
+          "broadcast.event.create",
+          "broadcast.event.attach"
         ],
         "description": "Response-only scope vocabulary for an owner inspecting existing REST or MCP grants. Does not allow MCP-only scopes in ordinary REST authorization requests."
       },
@@ -21963,11 +22908,13 @@
                 "broadcast.setup.rename",
                 "broadcast.setup.default_scene",
                 "broadcast.setup.save",
-                "broadcast.setup.delete"
+                "broadcast.setup.delete",
+                "broadcast.event.create",
+                "broadcast.event.attach"
               ]
             },
             "minItems": 1,
-            "maxItems": 6,
+            "maxItems": 8,
             "uniqueItems": true,
             "contains": {
               "const": "broadcast.get"
@@ -22004,11 +22951,13 @@
                 "broadcast.setup.rename",
                 "broadcast.setup.default_scene",
                 "broadcast.setup.save",
-                "broadcast.setup.delete"
+                "broadcast.setup.delete",
+                "broadcast.event.create",
+                "broadcast.event.attach"
               ]
             },
             "minItems": 1,
-            "maxItems": 6,
+            "maxItems": 8,
             "uniqueItems": true,
             "contains": {
               "const": "broadcast.get"
