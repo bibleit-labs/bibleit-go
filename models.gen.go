@@ -1740,6 +1740,9 @@ func (e McpOAuthProbeErrorError) Valid() bool {
 const (
 	McpOAuthScopeBroadcastEventAttach       McpOAuthScope = "broadcast.event.attach"
 	McpOAuthScopeBroadcastEventCreate       McpOAuthScope = "broadcast.event.create"
+	McpOAuthScopeBroadcastEventEnd          McpOAuthScope = "broadcast.event.end"
+	McpOAuthScopeBroadcastEventGoLive       McpOAuthScope = "broadcast.event.go_live"
+	McpOAuthScopeBroadcastEventTest         McpOAuthScope = "broadcast.event.test"
 	McpOAuthScopeBroadcastGet               McpOAuthScope = "broadcast.get"
 	McpOAuthScopeBroadcastSetupCreate       McpOAuthScope = "broadcast.setup.create"
 	McpOAuthScopeBroadcastSetupDefaultScene McpOAuthScope = "broadcast.setup.default_scene"
@@ -1765,6 +1768,12 @@ func (e McpOAuthScope) Valid() bool {
 	case McpOAuthScopeBroadcastEventAttach:
 		return true
 	case McpOAuthScopeBroadcastEventCreate:
+		return true
+	case McpOAuthScopeBroadcastEventEnd:
+		return true
+	case McpOAuthScopeBroadcastEventGoLive:
+		return true
+	case McpOAuthScopeBroadcastEventTest:
 		return true
 	case McpOAuthScopeBroadcastGet:
 		return true
@@ -1809,6 +1818,9 @@ func (e McpOAuthScope) Valid() bool {
 const (
 	McpWorkspaceScopesBroadcastEventAttach       McpWorkspaceScopes = "broadcast.event.attach"
 	McpWorkspaceScopesBroadcastEventCreate       McpWorkspaceScopes = "broadcast.event.create"
+	McpWorkspaceScopesBroadcastEventEnd          McpWorkspaceScopes = "broadcast.event.end"
+	McpWorkspaceScopesBroadcastEventGoLive       McpWorkspaceScopes = "broadcast.event.go_live"
+	McpWorkspaceScopesBroadcastEventTest         McpWorkspaceScopes = "broadcast.event.test"
 	McpWorkspaceScopesBroadcastGet               McpWorkspaceScopes = "broadcast.get"
 	McpWorkspaceScopesBroadcastSetupCreate       McpWorkspaceScopes = "broadcast.setup.create"
 	McpWorkspaceScopesBroadcastSetupDefaultScene McpWorkspaceScopes = "broadcast.setup.default_scene"
@@ -1823,6 +1835,12 @@ func (e McpWorkspaceScopes) Valid() bool {
 	case McpWorkspaceScopesBroadcastEventAttach:
 		return true
 	case McpWorkspaceScopesBroadcastEventCreate:
+		return true
+	case McpWorkspaceScopesBroadcastEventEnd:
+		return true
+	case McpWorkspaceScopesBroadcastEventGoLive:
+		return true
+	case McpWorkspaceScopesBroadcastEventTest:
 		return true
 	case McpWorkspaceScopesBroadcastGet:
 		return true
@@ -1893,6 +1911,9 @@ func (e McpWorkspaceConsentErrorError) Valid() bool {
 const (
 	McpWorkspacePermissionScopesBroadcastEventAttach       McpWorkspacePermissionScopes = "broadcast.event.attach"
 	McpWorkspacePermissionScopesBroadcastEventCreate       McpWorkspacePermissionScopes = "broadcast.event.create"
+	McpWorkspacePermissionScopesBroadcastEventEnd          McpWorkspacePermissionScopes = "broadcast.event.end"
+	McpWorkspacePermissionScopesBroadcastEventGoLive       McpWorkspacePermissionScopes = "broadcast.event.go_live"
+	McpWorkspacePermissionScopesBroadcastEventTest         McpWorkspacePermissionScopes = "broadcast.event.test"
 	McpWorkspacePermissionScopesBroadcastGet               McpWorkspacePermissionScopes = "broadcast.get"
 	McpWorkspacePermissionScopesBroadcastSetupCreate       McpWorkspacePermissionScopes = "broadcast.setup.create"
 	McpWorkspacePermissionScopesBroadcastSetupDefaultScene McpWorkspacePermissionScopes = "broadcast.setup.default_scene"
@@ -1907,6 +1928,12 @@ func (e McpWorkspacePermissionScopes) Valid() bool {
 	case McpWorkspacePermissionScopesBroadcastEventAttach:
 		return true
 	case McpWorkspacePermissionScopesBroadcastEventCreate:
+		return true
+	case McpWorkspacePermissionScopesBroadcastEventEnd:
+		return true
+	case McpWorkspacePermissionScopesBroadcastEventGoLive:
+		return true
+	case McpWorkspacePermissionScopesBroadcastEventTest:
 		return true
 	case McpWorkspacePermissionScopesBroadcastGet:
 		return true
@@ -2016,6 +2043,9 @@ func (e OAuthErrorError) Valid() bool {
 const (
 	OAuthGrantedScopeBroadcastEventAttach       OAuthGrantedScope = "broadcast.event.attach"
 	OAuthGrantedScopeBroadcastEventCreate       OAuthGrantedScope = "broadcast.event.create"
+	OAuthGrantedScopeBroadcastEventEnd          OAuthGrantedScope = "broadcast.event.end"
+	OAuthGrantedScopeBroadcastEventGoLive       OAuthGrantedScope = "broadcast.event.go_live"
+	OAuthGrantedScopeBroadcastEventTest         OAuthGrantedScope = "broadcast.event.test"
 	OAuthGrantedScopeBroadcastGet               OAuthGrantedScope = "broadcast.get"
 	OAuthGrantedScopeBroadcastSetupCreate       OAuthGrantedScope = "broadcast.setup.create"
 	OAuthGrantedScopeBroadcastSetupDefaultScene OAuthGrantedScope = "broadcast.setup.default_scene"
@@ -2043,6 +2073,12 @@ func (e OAuthGrantedScope) Valid() bool {
 	case OAuthGrantedScopeBroadcastEventAttach:
 		return true
 	case OAuthGrantedScopeBroadcastEventCreate:
+		return true
+	case OAuthGrantedScopeBroadcastEventEnd:
+		return true
+	case OAuthGrantedScopeBroadcastEventGoLive:
+		return true
+	case OAuthGrantedScopeBroadcastEventTest:
 		return true
 	case OAuthGrantedScopeBroadcastGet:
 		return true
@@ -3698,6 +3734,303 @@ func (e CommitMcpEventCreate503JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for CommitMcpEventEndJSONBodyApproved.
+const (
+	CommitMcpEventEndJSONBodyApprovedTrue CommitMcpEventEndJSONBodyApproved = true
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventEndJSONBodyApproved enum.
+func (e CommitMcpEventEndJSONBodyApproved) Valid() bool {
+	switch e {
+	case CommitMcpEventEndJSONBodyApprovedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventEndJSONBodyKind.
+const (
+	CommitMcpEventEndJSONBodyKindComplete CommitMcpEventEndJSONBodyKind = "complete"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventEndJSONBodyKind enum.
+func (e CommitMcpEventEndJSONBodyKind) Valid() bool {
+	switch e {
+	case CommitMcpEventEndJSONBodyKindComplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventEnd409JSONResponseBodyError.
+const (
+	CommitMcpEventEnd409JSONResponseBodyErrorEventConflict        CommitMcpEventEnd409JSONResponseBodyError = "event_conflict"
+	CommitMcpEventEnd409JSONResponseBodyErrorRequestMismatch      CommitMcpEventEnd409JSONResponseBodyError = "request_mismatch"
+	CommitMcpEventEnd409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpEventEnd409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventEnd409JSONResponseBodyError enum.
+func (e CommitMcpEventEnd409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventEnd409JSONResponseBodyErrorEventConflict:
+		return true
+	case CommitMcpEventEnd409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpEventEnd409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventEnd410JSONResponseBodyError.
+const (
+	CommitMcpEventEnd410JSONResponseBodyErrorRequestExpired CommitMcpEventEnd410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventEnd410JSONResponseBodyError enum.
+func (e CommitMcpEventEnd410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventEnd410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventEnd412JSONResponseBodyError.
+const (
+	CommitMcpEventEnd412JSONResponseBodyErrorStaleRevision CommitMcpEventEnd412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventEnd412JSONResponseBodyError enum.
+func (e CommitMcpEventEnd412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventEnd412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventEnd503JSONResponseBodyError.
+const (
+	CommitMcpEventEnd503JSONResponseBodyErrorOutcomeUnknown         CommitMcpEventEnd503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpEventEnd503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpEventEnd503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventEnd503JSONResponseBodyError enum.
+func (e CommitMcpEventEnd503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventEnd503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpEventEnd503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventGoLiveJSONBodyApproved.
+const (
+	CommitMcpEventGoLiveJSONBodyApprovedTrue CommitMcpEventGoLiveJSONBodyApproved = true
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventGoLiveJSONBodyApproved enum.
+func (e CommitMcpEventGoLiveJSONBodyApproved) Valid() bool {
+	switch e {
+	case CommitMcpEventGoLiveJSONBodyApprovedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventGoLiveJSONBodyKind.
+const (
+	CommitMcpEventGoLiveJSONBodyKindLive CommitMcpEventGoLiveJSONBodyKind = "live"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventGoLiveJSONBodyKind enum.
+func (e CommitMcpEventGoLiveJSONBodyKind) Valid() bool {
+	switch e {
+	case CommitMcpEventGoLiveJSONBodyKindLive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventGoLive409JSONResponseBodyError.
+const (
+	CommitMcpEventGoLive409JSONResponseBodyErrorEventConflict        CommitMcpEventGoLive409JSONResponseBodyError = "event_conflict"
+	CommitMcpEventGoLive409JSONResponseBodyErrorRequestMismatch      CommitMcpEventGoLive409JSONResponseBodyError = "request_mismatch"
+	CommitMcpEventGoLive409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpEventGoLive409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventGoLive409JSONResponseBodyError enum.
+func (e CommitMcpEventGoLive409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventGoLive409JSONResponseBodyErrorEventConflict:
+		return true
+	case CommitMcpEventGoLive409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpEventGoLive409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventGoLive410JSONResponseBodyError.
+const (
+	CommitMcpEventGoLive410JSONResponseBodyErrorRequestExpired CommitMcpEventGoLive410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventGoLive410JSONResponseBodyError enum.
+func (e CommitMcpEventGoLive410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventGoLive410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventGoLive412JSONResponseBodyError.
+const (
+	CommitMcpEventGoLive412JSONResponseBodyErrorStaleRevision CommitMcpEventGoLive412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventGoLive412JSONResponseBodyError enum.
+func (e CommitMcpEventGoLive412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventGoLive412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventGoLive503JSONResponseBodyError.
+const (
+	CommitMcpEventGoLive503JSONResponseBodyErrorOutcomeUnknown         CommitMcpEventGoLive503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpEventGoLive503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpEventGoLive503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventGoLive503JSONResponseBodyError enum.
+func (e CommitMcpEventGoLive503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventGoLive503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpEventGoLive503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventTestJSONBodyApproved.
+const (
+	CommitMcpEventTestJSONBodyApprovedTrue CommitMcpEventTestJSONBodyApproved = true
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventTestJSONBodyApproved enum.
+func (e CommitMcpEventTestJSONBodyApproved) Valid() bool {
+	switch e {
+	case CommitMcpEventTestJSONBodyApprovedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventTestJSONBodyKind.
+const (
+	CommitMcpEventTestJSONBodyKindTesting CommitMcpEventTestJSONBodyKind = "testing"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventTestJSONBodyKind enum.
+func (e CommitMcpEventTestJSONBodyKind) Valid() bool {
+	switch e {
+	case CommitMcpEventTestJSONBodyKindTesting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventTest409JSONResponseBodyError.
+const (
+	CommitMcpEventTest409JSONResponseBodyErrorEventConflict        CommitMcpEventTest409JSONResponseBodyError = "event_conflict"
+	CommitMcpEventTest409JSONResponseBodyErrorRequestMismatch      CommitMcpEventTest409JSONResponseBodyError = "request_mismatch"
+	CommitMcpEventTest409JSONResponseBodyErrorUnknownAfterRecovery CommitMcpEventTest409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventTest409JSONResponseBodyError enum.
+func (e CommitMcpEventTest409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventTest409JSONResponseBodyErrorEventConflict:
+		return true
+	case CommitMcpEventTest409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case CommitMcpEventTest409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventTest410JSONResponseBodyError.
+const (
+	CommitMcpEventTest410JSONResponseBodyErrorRequestExpired CommitMcpEventTest410JSONResponseBodyError = "request_expired"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventTest410JSONResponseBodyError enum.
+func (e CommitMcpEventTest410JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventTest410JSONResponseBodyErrorRequestExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventTest412JSONResponseBodyError.
+const (
+	CommitMcpEventTest412JSONResponseBodyErrorStaleRevision CommitMcpEventTest412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventTest412JSONResponseBodyError enum.
+func (e CommitMcpEventTest412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventTest412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommitMcpEventTest503JSONResponseBodyError.
+const (
+	CommitMcpEventTest503JSONResponseBodyErrorOutcomeUnknown         CommitMcpEventTest503JSONResponseBodyError = "outcome_unknown"
+	CommitMcpEventTest503JSONResponseBodyErrorTemporarilyUnavailable CommitMcpEventTest503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the CommitMcpEventTest503JSONResponseBodyError enum.
+func (e CommitMcpEventTest503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CommitMcpEventTest503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case CommitMcpEventTest503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CommitMcpSetupDelete200JSONResponseBodyResultState.
 const (
 	CommitMcpSetupDelete200JSONResponseBodyResultStateAppliedReceiptExpired  CommitMcpSetupDelete200JSONResponseBodyResultState = "applied_receipt_expired"
@@ -4232,6 +4565,123 @@ func (e GetMcpEventCreateStatus503JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for GetMcpEventEndStatus409JSONResponseBodyError.
+const (
+	GetMcpEventEndStatus409JSONResponseBodyErrorEventConflict        GetMcpEventEndStatus409JSONResponseBodyError = "event_conflict"
+	GetMcpEventEndStatus409JSONResponseBodyErrorRequestMismatch      GetMcpEventEndStatus409JSONResponseBodyError = "request_mismatch"
+	GetMcpEventEndStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpEventEndStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpEventEndStatus409JSONResponseBodyError enum.
+func (e GetMcpEventEndStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpEventEndStatus409JSONResponseBodyErrorEventConflict:
+		return true
+	case GetMcpEventEndStatus409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case GetMcpEventEndStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpEventEndStatus503JSONResponseBodyError.
+const (
+	GetMcpEventEndStatus503JSONResponseBodyErrorOutcomeUnknown         GetMcpEventEndStatus503JSONResponseBodyError = "outcome_unknown"
+	GetMcpEventEndStatus503JSONResponseBodyErrorTemporarilyUnavailable GetMcpEventEndStatus503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpEventEndStatus503JSONResponseBodyError enum.
+func (e GetMcpEventEndStatus503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpEventEndStatus503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case GetMcpEventEndStatus503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpEventGoLiveStatus409JSONResponseBodyError.
+const (
+	GetMcpEventGoLiveStatus409JSONResponseBodyErrorEventConflict        GetMcpEventGoLiveStatus409JSONResponseBodyError = "event_conflict"
+	GetMcpEventGoLiveStatus409JSONResponseBodyErrorRequestMismatch      GetMcpEventGoLiveStatus409JSONResponseBodyError = "request_mismatch"
+	GetMcpEventGoLiveStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpEventGoLiveStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpEventGoLiveStatus409JSONResponseBodyError enum.
+func (e GetMcpEventGoLiveStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpEventGoLiveStatus409JSONResponseBodyErrorEventConflict:
+		return true
+	case GetMcpEventGoLiveStatus409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case GetMcpEventGoLiveStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpEventGoLiveStatus503JSONResponseBodyError.
+const (
+	GetMcpEventGoLiveStatus503JSONResponseBodyErrorOutcomeUnknown         GetMcpEventGoLiveStatus503JSONResponseBodyError = "outcome_unknown"
+	GetMcpEventGoLiveStatus503JSONResponseBodyErrorTemporarilyUnavailable GetMcpEventGoLiveStatus503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpEventGoLiveStatus503JSONResponseBodyError enum.
+func (e GetMcpEventGoLiveStatus503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpEventGoLiveStatus503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case GetMcpEventGoLiveStatus503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpEventTestStatus409JSONResponseBodyError.
+const (
+	GetMcpEventTestStatus409JSONResponseBodyErrorEventConflict        GetMcpEventTestStatus409JSONResponseBodyError = "event_conflict"
+	GetMcpEventTestStatus409JSONResponseBodyErrorRequestMismatch      GetMcpEventTestStatus409JSONResponseBodyError = "request_mismatch"
+	GetMcpEventTestStatus409JSONResponseBodyErrorUnknownAfterRecovery GetMcpEventTestStatus409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpEventTestStatus409JSONResponseBodyError enum.
+func (e GetMcpEventTestStatus409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpEventTestStatus409JSONResponseBodyErrorEventConflict:
+		return true
+	case GetMcpEventTestStatus409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case GetMcpEventTestStatus409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMcpEventTestStatus503JSONResponseBodyError.
+const (
+	GetMcpEventTestStatus503JSONResponseBodyErrorOutcomeUnknown         GetMcpEventTestStatus503JSONResponseBodyError = "outcome_unknown"
+	GetMcpEventTestStatus503JSONResponseBodyErrorTemporarilyUnavailable GetMcpEventTestStatus503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the GetMcpEventTestStatus503JSONResponseBodyError enum.
+func (e GetMcpEventTestStatus503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetMcpEventTestStatus503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case GetMcpEventTestStatus503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMcpSetupDeleteStatus200JSONResponseBodyResultState.
 const (
 	GetMcpSetupDeleteStatus200JSONResponseBodyResultStateAppliedReceiptExpired  GetMcpSetupDeleteStatus200JSONResponseBodyResultState = "applied_receipt_expired"
@@ -4679,6 +5129,213 @@ func (e PrepareMcpEventCreate503JSONResponseBodyError) Valid() bool {
 	case PrepareMcpEventCreate503JSONResponseBodyErrorOutcomeUnknown:
 		return true
 	case PrepareMcpEventCreate503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventEnd200JSONResponseBodyKind.
+const (
+	PrepareMcpEventEnd200JSONResponseBodyKindComplete PrepareMcpEventEnd200JSONResponseBodyKind = "complete"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventEnd200JSONResponseBodyKind enum.
+func (e PrepareMcpEventEnd200JSONResponseBodyKind) Valid() bool {
+	switch e {
+	case PrepareMcpEventEnd200JSONResponseBodyKindComplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventEnd409JSONResponseBodyError.
+const (
+	PrepareMcpEventEnd409JSONResponseBodyErrorEventConflict        PrepareMcpEventEnd409JSONResponseBodyError = "event_conflict"
+	PrepareMcpEventEnd409JSONResponseBodyErrorRequestMismatch      PrepareMcpEventEnd409JSONResponseBodyError = "request_mismatch"
+	PrepareMcpEventEnd409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpEventEnd409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventEnd409JSONResponseBodyError enum.
+func (e PrepareMcpEventEnd409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventEnd409JSONResponseBodyErrorEventConflict:
+		return true
+	case PrepareMcpEventEnd409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case PrepareMcpEventEnd409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventEnd412JSONResponseBodyError.
+const (
+	PrepareMcpEventEnd412JSONResponseBodyErrorStaleRevision PrepareMcpEventEnd412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventEnd412JSONResponseBodyError enum.
+func (e PrepareMcpEventEnd412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventEnd412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventEnd503JSONResponseBodyError.
+const (
+	PrepareMcpEventEnd503JSONResponseBodyErrorOutcomeUnknown         PrepareMcpEventEnd503JSONResponseBodyError = "outcome_unknown"
+	PrepareMcpEventEnd503JSONResponseBodyErrorTemporarilyUnavailable PrepareMcpEventEnd503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventEnd503JSONResponseBodyError enum.
+func (e PrepareMcpEventEnd503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventEnd503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case PrepareMcpEventEnd503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventGoLive200JSONResponseBodyKind.
+const (
+	PrepareMcpEventGoLive200JSONResponseBodyKindLive PrepareMcpEventGoLive200JSONResponseBodyKind = "live"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventGoLive200JSONResponseBodyKind enum.
+func (e PrepareMcpEventGoLive200JSONResponseBodyKind) Valid() bool {
+	switch e {
+	case PrepareMcpEventGoLive200JSONResponseBodyKindLive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventGoLive409JSONResponseBodyError.
+const (
+	PrepareMcpEventGoLive409JSONResponseBodyErrorEventConflict        PrepareMcpEventGoLive409JSONResponseBodyError = "event_conflict"
+	PrepareMcpEventGoLive409JSONResponseBodyErrorRequestMismatch      PrepareMcpEventGoLive409JSONResponseBodyError = "request_mismatch"
+	PrepareMcpEventGoLive409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpEventGoLive409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventGoLive409JSONResponseBodyError enum.
+func (e PrepareMcpEventGoLive409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventGoLive409JSONResponseBodyErrorEventConflict:
+		return true
+	case PrepareMcpEventGoLive409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case PrepareMcpEventGoLive409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventGoLive412JSONResponseBodyError.
+const (
+	PrepareMcpEventGoLive412JSONResponseBodyErrorStaleRevision PrepareMcpEventGoLive412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventGoLive412JSONResponseBodyError enum.
+func (e PrepareMcpEventGoLive412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventGoLive412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventGoLive503JSONResponseBodyError.
+const (
+	PrepareMcpEventGoLive503JSONResponseBodyErrorOutcomeUnknown         PrepareMcpEventGoLive503JSONResponseBodyError = "outcome_unknown"
+	PrepareMcpEventGoLive503JSONResponseBodyErrorTemporarilyUnavailable PrepareMcpEventGoLive503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventGoLive503JSONResponseBodyError enum.
+func (e PrepareMcpEventGoLive503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventGoLive503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case PrepareMcpEventGoLive503JSONResponseBodyErrorTemporarilyUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventTest200JSONResponseBodyKind.
+const (
+	PrepareMcpEventTest200JSONResponseBodyKindTesting PrepareMcpEventTest200JSONResponseBodyKind = "testing"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventTest200JSONResponseBodyKind enum.
+func (e PrepareMcpEventTest200JSONResponseBodyKind) Valid() bool {
+	switch e {
+	case PrepareMcpEventTest200JSONResponseBodyKindTesting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventTest409JSONResponseBodyError.
+const (
+	PrepareMcpEventTest409JSONResponseBodyErrorEventConflict        PrepareMcpEventTest409JSONResponseBodyError = "event_conflict"
+	PrepareMcpEventTest409JSONResponseBodyErrorRequestMismatch      PrepareMcpEventTest409JSONResponseBodyError = "request_mismatch"
+	PrepareMcpEventTest409JSONResponseBodyErrorUnknownAfterRecovery PrepareMcpEventTest409JSONResponseBodyError = "unknown_after_recovery"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventTest409JSONResponseBodyError enum.
+func (e PrepareMcpEventTest409JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventTest409JSONResponseBodyErrorEventConflict:
+		return true
+	case PrepareMcpEventTest409JSONResponseBodyErrorRequestMismatch:
+		return true
+	case PrepareMcpEventTest409JSONResponseBodyErrorUnknownAfterRecovery:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventTest412JSONResponseBodyError.
+const (
+	PrepareMcpEventTest412JSONResponseBodyErrorStaleRevision PrepareMcpEventTest412JSONResponseBodyError = "stale_revision"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventTest412JSONResponseBodyError enum.
+func (e PrepareMcpEventTest412JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventTest412JSONResponseBodyErrorStaleRevision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrepareMcpEventTest503JSONResponseBodyError.
+const (
+	PrepareMcpEventTest503JSONResponseBodyErrorOutcomeUnknown         PrepareMcpEventTest503JSONResponseBodyError = "outcome_unknown"
+	PrepareMcpEventTest503JSONResponseBodyErrorTemporarilyUnavailable PrepareMcpEventTest503JSONResponseBodyError = "temporarily_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the PrepareMcpEventTest503JSONResponseBodyError enum.
+func (e PrepareMcpEventTest503JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PrepareMcpEventTest503JSONResponseBodyErrorOutcomeUnknown:
+		return true
+	case PrepareMcpEventTest503JSONResponseBodyErrorTemporarilyUnavailable:
 		return true
 	default:
 		return false
@@ -7786,6 +8443,156 @@ type CommitMcpEventCreate503JSONResponseBody struct {
 	Error CommitMcpEventCreate503JSONResponseBodyError `json:"error"`
 }
 
+// CommitMcpEventEndJSONBody defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEndJSONBody struct {
+	Approved         CommitMcpEventEndJSONBodyApproved `json:"approved"`
+	ChannelID        string                            `json:"channel_id"`
+	EventID          string                            `json:"event_id"`
+	ExpectedRevision int64                             `json:"expected_revision"`
+	Kind             CommitMcpEventEndJSONBodyKind     `json:"kind"`
+	OperationID      string                            `json:"operation_id"`
+	OrganizationID   string                            `json:"organization_id"`
+	RequestID        string                            `json:"request_id"`
+}
+
+// CommitMcpEventEndJSONBodyApproved defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEndJSONBodyApproved bool
+
+// CommitMcpEventEndJSONBodyKind defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEndJSONBodyKind string
+
+// CommitMcpEventEnd409JSONResponseBodyError defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd409JSONResponseBodyError string
+
+// CommitMcpEventEnd409JSONResponseBody defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd409JSONResponseBody struct {
+	Error CommitMcpEventEnd409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventEnd410JSONResponseBodyError defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd410JSONResponseBodyError string
+
+// CommitMcpEventEnd410JSONResponseBody defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd410JSONResponseBody struct {
+	Error CommitMcpEventEnd410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventEnd412JSONResponseBodyError defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd412JSONResponseBodyError string
+
+// CommitMcpEventEnd412JSONResponseBody defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd412JSONResponseBody struct {
+	Error CommitMcpEventEnd412JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventEnd503JSONResponseBodyError defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd503JSONResponseBodyError string
+
+// CommitMcpEventEnd503JSONResponseBody defines parameters for CommitMcpEventEnd.
+type CommitMcpEventEnd503JSONResponseBody struct {
+	Error CommitMcpEventEnd503JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventGoLiveJSONBody defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLiveJSONBody struct {
+	Approved         CommitMcpEventGoLiveJSONBodyApproved `json:"approved"`
+	ChannelID        string                               `json:"channel_id"`
+	EventID          string                               `json:"event_id"`
+	ExpectedRevision int64                                `json:"expected_revision"`
+	Kind             CommitMcpEventGoLiveJSONBodyKind     `json:"kind"`
+	OperationID      string                               `json:"operation_id"`
+	OrganizationID   string                               `json:"organization_id"`
+	RequestID        string                               `json:"request_id"`
+}
+
+// CommitMcpEventGoLiveJSONBodyApproved defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLiveJSONBodyApproved bool
+
+// CommitMcpEventGoLiveJSONBodyKind defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLiveJSONBodyKind string
+
+// CommitMcpEventGoLive409JSONResponseBodyError defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive409JSONResponseBodyError string
+
+// CommitMcpEventGoLive409JSONResponseBody defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive409JSONResponseBody struct {
+	Error CommitMcpEventGoLive409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventGoLive410JSONResponseBodyError defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive410JSONResponseBodyError string
+
+// CommitMcpEventGoLive410JSONResponseBody defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive410JSONResponseBody struct {
+	Error CommitMcpEventGoLive410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventGoLive412JSONResponseBodyError defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive412JSONResponseBodyError string
+
+// CommitMcpEventGoLive412JSONResponseBody defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive412JSONResponseBody struct {
+	Error CommitMcpEventGoLive412JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventGoLive503JSONResponseBodyError defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive503JSONResponseBodyError string
+
+// CommitMcpEventGoLive503JSONResponseBody defines parameters for CommitMcpEventGoLive.
+type CommitMcpEventGoLive503JSONResponseBody struct {
+	Error CommitMcpEventGoLive503JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventTestJSONBody defines parameters for CommitMcpEventTest.
+type CommitMcpEventTestJSONBody struct {
+	Approved         CommitMcpEventTestJSONBodyApproved `json:"approved"`
+	ChannelID        string                             `json:"channel_id"`
+	EventID          string                             `json:"event_id"`
+	ExpectedRevision int64                              `json:"expected_revision"`
+	Kind             CommitMcpEventTestJSONBodyKind     `json:"kind"`
+	OperationID      string                             `json:"operation_id"`
+	OrganizationID   string                             `json:"organization_id"`
+	RequestID        string                             `json:"request_id"`
+}
+
+// CommitMcpEventTestJSONBodyApproved defines parameters for CommitMcpEventTest.
+type CommitMcpEventTestJSONBodyApproved bool
+
+// CommitMcpEventTestJSONBodyKind defines parameters for CommitMcpEventTest.
+type CommitMcpEventTestJSONBodyKind string
+
+// CommitMcpEventTest409JSONResponseBodyError defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest409JSONResponseBodyError string
+
+// CommitMcpEventTest409JSONResponseBody defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest409JSONResponseBody struct {
+	Error CommitMcpEventTest409JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventTest410JSONResponseBodyError defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest410JSONResponseBodyError string
+
+// CommitMcpEventTest410JSONResponseBody defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest410JSONResponseBody struct {
+	Error CommitMcpEventTest410JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventTest412JSONResponseBodyError defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest412JSONResponseBodyError string
+
+// CommitMcpEventTest412JSONResponseBody defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest412JSONResponseBody struct {
+	Error CommitMcpEventTest412JSONResponseBodyError `json:"error"`
+}
+
+// CommitMcpEventTest503JSONResponseBodyError defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest503JSONResponseBodyError string
+
+// CommitMcpEventTest503JSONResponseBody defines parameters for CommitMcpEventTest.
+type CommitMcpEventTest503JSONResponseBody struct {
+	Error CommitMcpEventTest503JSONResponseBodyError `json:"error"`
+}
+
 // CommitMcpSetupDeleteJSONBody defines parameters for CommitMcpSetupDelete.
 type CommitMcpSetupDeleteJSONBody struct {
 	ExpectedRevision int64  `json:"expected_revision"`
@@ -8106,6 +8913,72 @@ type GetMcpEventCreateStatus503JSONResponseBody struct {
 	Error GetMcpEventCreateStatus503JSONResponseBodyError `json:"error"`
 }
 
+// GetMcpEventEndStatusJSONBody defines parameters for GetMcpEventEndStatus.
+type GetMcpEventEndStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpEventEndStatus409JSONResponseBodyError defines parameters for GetMcpEventEndStatus.
+type GetMcpEventEndStatus409JSONResponseBodyError string
+
+// GetMcpEventEndStatus409JSONResponseBody defines parameters for GetMcpEventEndStatus.
+type GetMcpEventEndStatus409JSONResponseBody struct {
+	Error GetMcpEventEndStatus409JSONResponseBodyError `json:"error"`
+}
+
+// GetMcpEventEndStatus503JSONResponseBodyError defines parameters for GetMcpEventEndStatus.
+type GetMcpEventEndStatus503JSONResponseBodyError string
+
+// GetMcpEventEndStatus503JSONResponseBody defines parameters for GetMcpEventEndStatus.
+type GetMcpEventEndStatus503JSONResponseBody struct {
+	Error GetMcpEventEndStatus503JSONResponseBodyError `json:"error"`
+}
+
+// GetMcpEventGoLiveStatusJSONBody defines parameters for GetMcpEventGoLiveStatus.
+type GetMcpEventGoLiveStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpEventGoLiveStatus409JSONResponseBodyError defines parameters for GetMcpEventGoLiveStatus.
+type GetMcpEventGoLiveStatus409JSONResponseBodyError string
+
+// GetMcpEventGoLiveStatus409JSONResponseBody defines parameters for GetMcpEventGoLiveStatus.
+type GetMcpEventGoLiveStatus409JSONResponseBody struct {
+	Error GetMcpEventGoLiveStatus409JSONResponseBodyError `json:"error"`
+}
+
+// GetMcpEventGoLiveStatus503JSONResponseBodyError defines parameters for GetMcpEventGoLiveStatus.
+type GetMcpEventGoLiveStatus503JSONResponseBodyError string
+
+// GetMcpEventGoLiveStatus503JSONResponseBody defines parameters for GetMcpEventGoLiveStatus.
+type GetMcpEventGoLiveStatus503JSONResponseBody struct {
+	Error GetMcpEventGoLiveStatus503JSONResponseBodyError `json:"error"`
+}
+
+// GetMcpEventTestStatusJSONBody defines parameters for GetMcpEventTestStatus.
+type GetMcpEventTestStatusJSONBody struct {
+	OrganizationID string `json:"organization_id"`
+	RequestID      string `json:"request_id"`
+}
+
+// GetMcpEventTestStatus409JSONResponseBodyError defines parameters for GetMcpEventTestStatus.
+type GetMcpEventTestStatus409JSONResponseBodyError string
+
+// GetMcpEventTestStatus409JSONResponseBody defines parameters for GetMcpEventTestStatus.
+type GetMcpEventTestStatus409JSONResponseBody struct {
+	Error GetMcpEventTestStatus409JSONResponseBodyError `json:"error"`
+}
+
+// GetMcpEventTestStatus503JSONResponseBodyError defines parameters for GetMcpEventTestStatus.
+type GetMcpEventTestStatus503JSONResponseBodyError string
+
+// GetMcpEventTestStatus503JSONResponseBody defines parameters for GetMcpEventTestStatus.
+type GetMcpEventTestStatus503JSONResponseBody struct {
+	Error GetMcpEventTestStatus503JSONResponseBodyError `json:"error"`
+}
+
 // GetMcpBroadcastSetupJSONBody defines parameters for GetMcpBroadcastSetup.
 type GetMcpBroadcastSetupJSONBody struct {
 	OrganizationID string `json:"organization_id"`
@@ -8409,6 +9282,144 @@ type PrepareMcpEventCreate503JSONResponseBodyError string
 // PrepareMcpEventCreate503JSONResponseBody defines parameters for PrepareMcpEventCreate.
 type PrepareMcpEventCreate503JSONResponseBody struct {
 	Error PrepareMcpEventCreate503JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventEndJSONBody defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEndJSONBody struct {
+	EventID          string `json:"event_id"`
+	ExpectedRevision int64  `json:"expected_revision"`
+	OrganizationID   string `json:"organization_id"`
+}
+
+// PrepareMcpEventEnd200JSONResponseBodyKind defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd200JSONResponseBodyKind string
+
+// PrepareMcpEventEnd200JSONResponseBody defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd200JSONResponseBody struct {
+	ChannelID        string                                    `json:"channel_id"`
+	EventID          string                                    `json:"event_id"`
+	ExpectedRevision int64                                     `json:"expected_revision"`
+	ExpiresAt        int64                                     `json:"expires_at"`
+	Kind             PrepareMcpEventEnd200JSONResponseBodyKind `json:"kind"`
+	OperationID      string                                    `json:"operation_id"`
+	OrganizationID   string                                    `json:"organization_id"`
+	RequestID        string                                    `json:"request_id"`
+}
+
+// PrepareMcpEventEnd409JSONResponseBodyError defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd409JSONResponseBodyError string
+
+// PrepareMcpEventEnd409JSONResponseBody defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd409JSONResponseBody struct {
+	Error PrepareMcpEventEnd409JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventEnd412JSONResponseBodyError defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd412JSONResponseBodyError string
+
+// PrepareMcpEventEnd412JSONResponseBody defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd412JSONResponseBody struct {
+	Error PrepareMcpEventEnd412JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventEnd503JSONResponseBodyError defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd503JSONResponseBodyError string
+
+// PrepareMcpEventEnd503JSONResponseBody defines parameters for PrepareMcpEventEnd.
+type PrepareMcpEventEnd503JSONResponseBody struct {
+	Error PrepareMcpEventEnd503JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventGoLiveJSONBody defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLiveJSONBody struct {
+	EventID          string `json:"event_id"`
+	ExpectedRevision int64  `json:"expected_revision"`
+	OrganizationID   string `json:"organization_id"`
+}
+
+// PrepareMcpEventGoLive200JSONResponseBodyKind defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive200JSONResponseBodyKind string
+
+// PrepareMcpEventGoLive200JSONResponseBody defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive200JSONResponseBody struct {
+	ChannelID        string                                       `json:"channel_id"`
+	EventID          string                                       `json:"event_id"`
+	ExpectedRevision int64                                        `json:"expected_revision"`
+	ExpiresAt        int64                                        `json:"expires_at"`
+	Kind             PrepareMcpEventGoLive200JSONResponseBodyKind `json:"kind"`
+	OperationID      string                                       `json:"operation_id"`
+	OrganizationID   string                                       `json:"organization_id"`
+	RequestID        string                                       `json:"request_id"`
+}
+
+// PrepareMcpEventGoLive409JSONResponseBodyError defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive409JSONResponseBodyError string
+
+// PrepareMcpEventGoLive409JSONResponseBody defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive409JSONResponseBody struct {
+	Error PrepareMcpEventGoLive409JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventGoLive412JSONResponseBodyError defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive412JSONResponseBodyError string
+
+// PrepareMcpEventGoLive412JSONResponseBody defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive412JSONResponseBody struct {
+	Error PrepareMcpEventGoLive412JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventGoLive503JSONResponseBodyError defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive503JSONResponseBodyError string
+
+// PrepareMcpEventGoLive503JSONResponseBody defines parameters for PrepareMcpEventGoLive.
+type PrepareMcpEventGoLive503JSONResponseBody struct {
+	Error PrepareMcpEventGoLive503JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventTestJSONBody defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTestJSONBody struct {
+	EventID          string `json:"event_id"`
+	ExpectedRevision int64  `json:"expected_revision"`
+	OrganizationID   string `json:"organization_id"`
+}
+
+// PrepareMcpEventTest200JSONResponseBodyKind defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest200JSONResponseBodyKind string
+
+// PrepareMcpEventTest200JSONResponseBody defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest200JSONResponseBody struct {
+	ChannelID        string                                     `json:"channel_id"`
+	EventID          string                                     `json:"event_id"`
+	ExpectedRevision int64                                      `json:"expected_revision"`
+	ExpiresAt        int64                                      `json:"expires_at"`
+	Kind             PrepareMcpEventTest200JSONResponseBodyKind `json:"kind"`
+	OperationID      string                                     `json:"operation_id"`
+	OrganizationID   string                                     `json:"organization_id"`
+	RequestID        string                                     `json:"request_id"`
+}
+
+// PrepareMcpEventTest409JSONResponseBodyError defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest409JSONResponseBodyError string
+
+// PrepareMcpEventTest409JSONResponseBody defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest409JSONResponseBody struct {
+	Error PrepareMcpEventTest409JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventTest412JSONResponseBodyError defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest412JSONResponseBodyError string
+
+// PrepareMcpEventTest412JSONResponseBody defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest412JSONResponseBody struct {
+	Error PrepareMcpEventTest412JSONResponseBodyError `json:"error"`
+}
+
+// PrepareMcpEventTest503JSONResponseBodyError defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest503JSONResponseBodyError string
+
+// PrepareMcpEventTest503JSONResponseBody defines parameters for PrepareMcpEventTest.
+type PrepareMcpEventTest503JSONResponseBody struct {
+	Error PrepareMcpEventTest503JSONResponseBodyError `json:"error"`
 }
 
 // PrepareMcpSetupDeleteJSONBody defines parameters for PrepareMcpSetupDelete.
@@ -9020,6 +10031,15 @@ type CommitMcpEventAttachJSONRequestBody CommitMcpEventAttachJSONBody
 // CommitMcpEventCreateJSONRequestBody defines body for CommitMcpEventCreate for application/json ContentType.
 type CommitMcpEventCreateJSONRequestBody CommitMcpEventCreateJSONBody
 
+// CommitMcpEventEndJSONRequestBody defines body for CommitMcpEventEnd for application/json ContentType.
+type CommitMcpEventEndJSONRequestBody CommitMcpEventEndJSONBody
+
+// CommitMcpEventGoLiveJSONRequestBody defines body for CommitMcpEventGoLive for application/json ContentType.
+type CommitMcpEventGoLiveJSONRequestBody CommitMcpEventGoLiveJSONBody
+
+// CommitMcpEventTestJSONRequestBody defines body for CommitMcpEventTest for application/json ContentType.
+type CommitMcpEventTestJSONRequestBody CommitMcpEventTestJSONBody
+
 // CommitMcpSetupDeleteJSONRequestBody defines body for CommitMcpSetupDelete for application/json ContentType.
 type CommitMcpSetupDeleteJSONRequestBody CommitMcpSetupDeleteJSONBody
 
@@ -9052,6 +10072,15 @@ type GetMcpEventAttachStatusJSONRequestBody GetMcpEventAttachStatusJSONBody
 
 // GetMcpEventCreateStatusJSONRequestBody defines body for GetMcpEventCreateStatus for application/json ContentType.
 type GetMcpEventCreateStatusJSONRequestBody GetMcpEventCreateStatusJSONBody
+
+// GetMcpEventEndStatusJSONRequestBody defines body for GetMcpEventEndStatus for application/json ContentType.
+type GetMcpEventEndStatusJSONRequestBody GetMcpEventEndStatusJSONBody
+
+// GetMcpEventGoLiveStatusJSONRequestBody defines body for GetMcpEventGoLiveStatus for application/json ContentType.
+type GetMcpEventGoLiveStatusJSONRequestBody GetMcpEventGoLiveStatusJSONBody
+
+// GetMcpEventTestStatusJSONRequestBody defines body for GetMcpEventTestStatus for application/json ContentType.
+type GetMcpEventTestStatusJSONRequestBody GetMcpEventTestStatusJSONBody
 
 // GetMcpBroadcastSetupJSONRequestBody defines body for GetMcpBroadcastSetup for application/json ContentType.
 type GetMcpBroadcastSetupJSONRequestBody GetMcpBroadcastSetupJSONBody
@@ -9097,6 +10126,15 @@ type PrepareMcpEventAttachJSONRequestBody PrepareMcpEventAttachJSONBody
 
 // PrepareMcpEventCreateJSONRequestBody defines body for PrepareMcpEventCreate for application/json ContentType.
 type PrepareMcpEventCreateJSONRequestBody PrepareMcpEventCreateJSONBody
+
+// PrepareMcpEventEndJSONRequestBody defines body for PrepareMcpEventEnd for application/json ContentType.
+type PrepareMcpEventEndJSONRequestBody PrepareMcpEventEndJSONBody
+
+// PrepareMcpEventGoLiveJSONRequestBody defines body for PrepareMcpEventGoLive for application/json ContentType.
+type PrepareMcpEventGoLiveJSONRequestBody PrepareMcpEventGoLiveJSONBody
+
+// PrepareMcpEventTestJSONRequestBody defines body for PrepareMcpEventTest for application/json ContentType.
+type PrepareMcpEventTestJSONRequestBody PrepareMcpEventTestJSONBody
 
 // PrepareMcpSetupDeleteJSONRequestBody defines body for PrepareMcpSetupDelete for application/json ContentType.
 type PrepareMcpSetupDeleteJSONRequestBody PrepareMcpSetupDeleteJSONBody

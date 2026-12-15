@@ -198,8 +198,9 @@ create consent or add a workspace binding.
 
 Workspace scope lists require `broadcast.get` and may include
 `broadcast.setup.create`, `broadcast.setup.rename`, `broadcast.setup.default_scene`,
-`broadcast.setup.save`, `broadcast.setup.delete`, `broadcast.event.create` and
-`broadcast.event.attach` independently. These response
+`broadcast.setup.save`, `broadcast.setup.delete`, `broadcast.event.create`,
+`broadcast.event.attach`, `broadcast.event.test`, `broadcast.event.go_live` and
+`broadcast.event.end` independently. These response
 values describe consent for one workspace.
 
 ### Studio event preparation
@@ -210,3 +211,13 @@ to the user before constructing a StudioEventApproval. Retain the proposal
 privately. After ErrStudioCommitUnknown, call StudioEventCreateStatus or
 StudioEventAttachStatus with the original StudioEventRef. Replay only the
 original approval. Queued and uncertain operations still need reconciliation.
+
+### Signed event transitions
+
+Use PrepareStudioEventTest, PrepareStudioEventGoLive or PrepareStudioEventEnd
+with the selected workspace, event ID and observed revision. Show the exact
+proposal and obtain explicit approval for that action. Only then pass the
+returned StudioTransition and the decision to the matching commit method.
+Keep the request ID private. If the result is uncertain, use the matching
+status method with the original StudioTransitionRef before identical replay.
+A queued operation does not establish provider success.

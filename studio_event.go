@@ -80,14 +80,14 @@ func (c *StudioTransferClient) PrepareStudioEventAttach(ctx context.Context, org
 	return prepareEvent(ctx, c, org, "attach", providerID)
 }
 
-func (c *StudioTransferClient) eventOperation(ctx context.Context, kind string, ref StudioEventRef, approval any) (BroadcastOperation, error) {
+func (c *StudioTransferClient) eventOperation(ctx context.Context, action, kind, eventID string, ref StudioEventRef, approval any) (BroadcastOperation, error) {
 	var out BroadcastOperation
 	if !studioID.MatchString(ref.OrganizationID) || !studioTicket.MatchString(ref.RequestID) || !studioID.MatchString(ref.OperationID) {
 		return out, errTransferInput
 	}
-	route, input := "get_event_"+kind+"_status", any(ref.StudioWriteIntent)
+	route, input := "get_event_"+action+"_status", any(ref.StudioWriteIntent)
 	if approval != nil {
-		route, input = "commit_event_"+kind, approval
+		route, input = "commit_event_"+action, approval
 	}
 	if err := c.transferCall(ctx, route, input, &out, "id", "event_id", "kind", "phase", "state"); err != nil {
 		return BroadcastOperation{}, err
@@ -97,7 +97,7 @@ func (c *StudioTransferClient) eventOperation(ctx context.Context, kind string, 
 	case "queued", "running", "uncertain", "succeeded", "failed":
 		validState = true
 	}
-	if !validState || out.Kind != kind || out.ID != ref.OperationID || !studioID.MatchString(out.EventID) || !studioOperationCode.MatchString(out.Phase) || (out.LastError != nil && *out.LastError != "" && !studioOperationCode.MatchString(*out.LastError)) {
+	if !validState || (eventID != "" && out.EventID != eventID) || out.Kind != kind || out.ID != ref.OperationID || !studioID.MatchString(out.EventID) || !studioOperationCode.MatchString(out.Phase) || (out.LastError != nil && *out.LastError != "" && !studioOperationCode.MatchString(*out.LastError)) {
 		if approval != nil {
 			return BroadcastOperation{}, errors.Join(ErrStudioCommitUnknown, errTransferResponse)
 		}
@@ -110,7 +110,7 @@ func commitEvent[T BroadcastEventInput | string](ctx context.Context, c *StudioT
 	if !in.Approved || !studioProviderID.MatchString(in.ChannelID) || !validEventPayload(in.Payload) {
 		return BroadcastOperation{}, errTransferInput
 	}
-	return c.eventOperation(ctx, kind, in.StudioEventRef, in)
+	return c.eventOperation(ctx, kind, kind, "", in.StudioEventRef, in)
 }
 
 // CommitStudioEventCreate submits once. Reconcile ErrStudioCommitUnknown before replay.
@@ -125,10 +125,10 @@ func (c *StudioTransferClient) CommitStudioEventAttach(ctx context.Context, in S
 
 // StudioEventCreateStatus reads the original signed creation operation.
 func (c *StudioTransferClient) StudioEventCreateStatus(ctx context.Context, ref StudioEventRef) (BroadcastOperation, error) {
-	return c.eventOperation(ctx, "create", ref, nil)
+	return c.eventOperation(ctx, "create", "create", "", ref, nil)
 }
 
 // StudioEventAttachStatus reads the original signed attachment operation.
 func (c *StudioTransferClient) StudioEventAttachStatus(ctx context.Context, ref StudioEventRef) (BroadcastOperation, error) {
-	return c.eventOperation(ctx, "attach", ref, nil)
+	return c.eventOperation(ctx, "attach", "attach", "", ref, nil)
 }

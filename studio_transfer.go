@@ -193,7 +193,7 @@ func (c *StudioTransferClient) transferCall(ctx context.Context, op string, inpu
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	uncertain := func(err error) error {
-		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" || op == "commit_setup_delete" || op == "commit_event_create" || op == "commit_event_attach" {
+		if op == "commit_setup_transfer" || op == "commit_setup_duplicate" || op == "commit_default_scene" || op == "commit_setup_save_transfer" || op == "commit_setup_delete" || strings.HasPrefix(op, "commit_event_") {
 			return errors.Join(ErrStudioCommitUnknown, err)
 		}
 		return err
