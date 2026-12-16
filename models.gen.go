@@ -80,6 +80,24 @@ func (e BroadcastPreflightBrowserCaptureRequired) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastPublisherDeliveryStatus.
+const (
+	BroadcastPublisherDeliveryStatusExitedZero BroadcastPublisherDeliveryStatus = "exited_zero"
+	BroadcastPublisherDeliveryStatusFailed     BroadcastPublisherDeliveryStatus = "failed"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastPublisherDeliveryStatus enum.
+func (e BroadcastPublisherDeliveryStatus) Valid() bool {
+	switch e {
+	case BroadcastPublisherDeliveryStatusExitedZero:
+		return true
+	case BroadcastPublisherDeliveryStatusFailed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastThumbnailInputMode.
 const (
 	BroadcastThumbnailInputModeAsset   BroadcastThumbnailInputMode = "asset"
@@ -6275,14 +6293,20 @@ type BroadcastPreflightBrowserCaptureRequired bool
 
 // BroadcastPublisher defines model for BroadcastPublisher.
 type BroadcastPublisher struct {
-	ControlStatus  *string `json:"control_status,omitempty"`
-	ID             string  `json:"id"`
-	OrganizationID string  `json:"organization_id"`
-	Revision       int64   `json:"revision"`
-	ShutdownStage  *string `json:"shutdown_stage,omitempty"`
-	SnapshotID     *string `json:"snapshot_id,omitempty"`
-	State          string  `json:"state"`
+	ControlStatus *string `json:"control_status,omitempty"`
+
+	// DeliveryStatus Signed local delivery process outcome after confirmed shutdown. Omission means unknown. A zero exit does not confirm provider receipt or event completion.
+	DeliveryStatus *BroadcastPublisherDeliveryStatus `json:"delivery_status,omitempty"`
+	ID             string                            `json:"id"`
+	OrganizationID string                            `json:"organization_id"`
+	Revision       int64                             `json:"revision"`
+	ShutdownStage  *string                           `json:"shutdown_stage,omitempty"`
+	SnapshotID     *string                           `json:"snapshot_id,omitempty"`
+	State          string                            `json:"state"`
 }
+
+// BroadcastPublisherDeliveryStatus Signed local delivery process outcome after confirmed shutdown. Omission means unknown. A zero exit does not confirm provider receipt or event completion.
+type BroadcastPublisherDeliveryStatus string
 
 // BroadcastPublisherList defines model for BroadcastPublisherList.
 type BroadcastPublisherList struct {

@@ -25813,6 +25813,14 @@
           "control_status": {
             "type": "string"
           },
+          "delivery_status": {
+            "description": "Signed local delivery process outcome after confirmed shutdown. Omission means unknown. A zero exit does not confirm provider receipt or event completion.",
+            "type": "string",
+            "enum": [
+              "failed",
+              "exited_zero"
+            ]
+          },
           "shutdown_stage": {
             "type": [
               "string",
