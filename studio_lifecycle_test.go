@@ -37,6 +37,15 @@ func TestStudioEventTransitions(t *testing.T) {
 				raw, _ := io.ReadAll(r.Body)
 				var body any = reply
 				route := "commit_event_" + tc.action
+				if r.URL.Path == "/oauth/mcp/broadcast/recover_event_"+tc.action {
+					var fields map[string]string
+					if json.Unmarshal(raw, &fields) != nil || len(fields) != 2 || fields["organization_id"] != org || fields["operation_id"] != op {
+						t.Fatal("wrong recovery key")
+					}
+					calls--
+					data, _ := json.Marshal(p)
+					return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(string(data)))}, nil
+				}
 				switch calls {
 				case 1, 7:
 					route = "prepare_event_" + tc.action
@@ -54,7 +63,7 @@ func TestStudioEventTransitions(t *testing.T) {
 					}
 				case 3, 6:
 					route = "get_event_" + tc.action + "_status"
-					expected, _ := json.Marshal(ref.StudioWriteIntent)
+					expected, _ := json.Marshal(p.StudioWriteIntent)
 					if string(raw) != string(expected) {
 						t.Fatal("unexpected lookup fields")
 					}
@@ -81,7 +90,28 @@ func TestStudioEventTransitions(t *testing.T) {
 			if err != nil || got != p {
 				t.Fatal("proposal", err)
 			}
+			if recovered, err := c.RecoverStudioEventTransition(ctx, org, op, tc.kind); err != nil || recovered != p {
+				t.Fatal("recover", err)
+			}
+			if _, err := c.RecoverStudioEventTransition(ctx, org, op, "bad"); !errors.Is(err, errTransferInput) {
+				t.Fatal("invalid kind")
+			}
 			in := StudioTransitionApproval{StudioTransition: got.StudioTransition}
+			in.RequestID = ""
+			if _, err := tc.commit(c, ctx, in); !errors.Is(err, errTransferInput) {
+				t.Fatal("approval required")
+			}
+			changed := in
+			changed.Approved = true
+			changed.ExpectedRevision++
+			if _, err := tc.commit(c, ctx, changed); !errors.Is(err, errTransferInput) {
+				t.Fatal("changed proposal")
+			}
+			p.OperationID = event
+			if _, err := c.RecoverStudioEventTransition(ctx, org, op, tc.kind); !errors.Is(err, errTransferResponse) {
+				t.Fatal("wrong operation")
+			}
+			p.OperationID = op
 			if _, err = tc.commit(c, ctx, in); !errors.Is(err, errTransferInput) {
 				t.Fatal("approval required")
 			}
@@ -89,12 +119,14 @@ func TestStudioEventTransitions(t *testing.T) {
 			if _, err = tc.commit(c, ctx, in); !errors.Is(err, ErrStudioCommitUnknown) {
 				t.Fatal("lost response", err)
 			}
+			ref.RequestID = ""
 			if v, err := tc.status(c, ctx, ref); err != nil || v != reply {
 				t.Fatal("status", err)
 			}
 			if v, err := tc.commit(c, ctx, in); err != nil || v != reply {
 				t.Fatal("replay", err)
 			}
+			in.RequestID = p.RequestID
 			reply.EventID = op
 			if _, err = tc.commit(c, ctx, in); !errors.Is(err, ErrStudioCommitUnknown) {
 				t.Fatal("wrong commit target")
