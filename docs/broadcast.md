@@ -135,3 +135,18 @@ source Setup ID, observed revision and exact copy name. Retain the returned
 request ID and use it with `CommitStudioSetupDuplicate`. If the commit response
 is lost, call `StudioSetupDuplicateStatus`, then replay the same ticket and
 name to recover the copy ID. These calls use workspace read and draft-create consent.
+
+### Signed publisher stop over MCP
+
+Use a fresh workspace grant with `identity.read`, `broadcast.get` and
+`broadcast.publisher.stop`. Call `StudioTransferClient.PrepareStudioPublisherStop`
+with the inspected organization, publisher ID and expected revision. Show the
+user the exact target, revision, operation ID, deadline and risk of interrupting
+output. Obtain explicit approval before passing the returned
+`StudioPublisherStopRef` and `Approved: true` to `CommitStudioPublisherStop`.
+
+First use is limited to five minutes. The signed ticket stays on the server.
+On `ErrStudioCommitUnknown`, call `StudioPublisherStopStatus` with that same
+reference before any identical replay. The original acknowledgement can still
+say `stopping` after worker exit. Verify current publisher state separately.
+A stop does not end a YouTube event or authorize starting a publisher.

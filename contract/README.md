@@ -199,8 +199,8 @@ create consent or add a workspace binding.
 Workspace scope lists require `broadcast.get` and may include
 `broadcast.setup.create`, `broadcast.setup.rename`, `broadcast.setup.default_scene`,
 `broadcast.setup.save`, `broadcast.setup.delete`, `broadcast.event.create`,
-`broadcast.event.attach`, `broadcast.event.test`, `broadcast.event.go_live` and
-`broadcast.event.end` independently. These response
+`broadcast.event.attach`, `broadcast.event.test`, `broadcast.event.go_live`,
+`broadcast.event.end` and `broadcast.publisher.stop` independently. These response
 values describe consent for one workspace.
 
 ### Studio event preparation
