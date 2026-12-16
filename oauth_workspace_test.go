@@ -94,7 +94,7 @@ func TestWorkspaceResponseScopeValidationStaysSeparateFromRequests(t *testing.T)
 }
 
 func TestStudioDraftWorkspaceScopes(t *testing.T) {
-	wireProfile := `{"workspace_permissions":[{"organization_id":"00000000-0000-4000-8000-000000000003","name":"Synthetic","scopes":["broadcast.get","broadcast.setup.create","broadcast.setup.rename","broadcast.setup.default_scene","broadcast.setup.save","broadcast.setup.delete","broadcast.event.create","broadcast.event.attach", "broadcast.event.test", "broadcast.event.go_live", "broadcast.event.end"]}]}`
+	wireProfile := `{"workspace_permissions":[{"organization_id":"00000000-0000-4000-8000-000000000003","name":"Synthetic","scopes":["broadcast.get","broadcast.setup.create","broadcast.setup.rename","broadcast.setup.default_scene","broadcast.setup.save","broadcast.setup.delete","broadcast.event.create","broadcast.event.attach", "broadcast.event.test", "broadcast.event.go_live", "broadcast.event.end", "broadcast.publisher.stop"]}]}`
 	var probe McpOAuthProbe
 	decoder := json.NewDecoder(strings.NewReader(wireProfile))
 	decoder.DisallowUnknownFields()
@@ -104,11 +104,11 @@ func TestStudioDraftWorkspaceScopes(t *testing.T) {
 	if len(probe.WorkspacePermissions) != 1 {
 		t.Fatal("expected one workspace binding")
 	}
-	want := []McpWorkspacePermissionScopes{McpWorkspacePermissionScopesBroadcastGet, McpWorkspacePermissionScopesBroadcastSetupCreate, McpWorkspacePermissionScopesBroadcastSetupRename, McpWorkspacePermissionScopesBroadcastSetupDefaultScene, McpWorkspacePermissionScopesBroadcastSetupSave, McpWorkspacePermissionScopesBroadcastSetupDelete, McpWorkspacePermissionScopesBroadcastEventCreate, McpWorkspacePermissionScopesBroadcastEventAttach, McpWorkspacePermissionScopesBroadcastEventTest, McpWorkspacePermissionScopesBroadcastEventGoLive, McpWorkspacePermissionScopesBroadcastEventEnd}
+	want := []McpWorkspacePermissionScopes{McpWorkspacePermissionScopesBroadcastGet, McpWorkspacePermissionScopesBroadcastSetupCreate, McpWorkspacePermissionScopesBroadcastSetupRename, McpWorkspacePermissionScopesBroadcastSetupDefaultScene, McpWorkspacePermissionScopesBroadcastSetupSave, McpWorkspacePermissionScopesBroadcastSetupDelete, McpWorkspacePermissionScopesBroadcastEventCreate, McpWorkspacePermissionScopesBroadcastEventAttach, McpWorkspacePermissionScopesBroadcastEventTest, McpWorkspacePermissionScopesBroadcastEventGoLive, McpWorkspacePermissionScopesBroadcastEventEnd, McpWorkspacePermissionScopesBroadcastPublisherStop}
 	if !slices.Equal(probe.WorkspacePermissions[0].Scopes, want) {
 		t.Fatalf("workspace scopes = %v", probe.WorkspacePermissions[0].Scopes)
 	}
-	for _, wire := range []string{"broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete", "broadcast.event.create", "broadcast.event.attach", "broadcast.event.test", "broadcast.event.go_live", "broadcast.event.end"} {
+	for _, wire := range []string{"broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete", "broadcast.event.create", "broadcast.event.attach", "broadcast.event.test", "broadcast.event.go_live", "broadcast.event.end", "broadcast.publisher.stop"} {
 		if !McpOAuthScope(wire).Valid() || !OAuthGrantedScope(wire).Valid() ||
 			!McpWorkspacePermissionScopes(wire).Valid() || !McpWorkspaceScopes(wire).Valid() || OAuthScope(wire).Valid() {
 			t.Fatalf("unexpected scope vocabulary for %q", wire)
