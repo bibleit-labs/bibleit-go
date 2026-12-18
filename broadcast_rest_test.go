@@ -80,3 +80,26 @@ func TestBroadcastRESTIntentAndBodyValidation(t *testing.T) {
 		t.Fatal(string(body), e)
 	}
 }
+
+func TestPublisherDeliveryAfterShutdown(t *testing.T) {
+	for _, outcome := range []string{"", "failed", "exited_zero"} {
+		wire := `{"state":"stopped","shutdown_stage":"confirmed"`
+		if outcome != "" {
+			wire += `,"delivery_status":"` + outcome + `"`
+		}
+		var p BroadcastPublisher
+		if err := json.Unmarshal([]byte(wire+"}"), &p); err != nil {
+			t.Fatal(err)
+		}
+		if p.ShutdownStage == nil || *p.ShutdownStage != "confirmed" {
+			t.Fatal("missing shutdown confirmation")
+		}
+		if outcome == "" {
+			if p.DeliveryStatus != nil {
+				t.Fatal("legacy publisher inferred a delivery result")
+			}
+		} else if p.DeliveryStatus == nil || !p.DeliveryStatus.Valid() || string(*p.DeliveryStatus) != outcome {
+			t.Fatalf("unexpected delivery result for %q", outcome)
+		}
+	}
+}
